@@ -1,6 +1,6 @@
 # SPEC 28 — Angular: cambio de producción con rollback
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 >
 > **Depende de:** SPEC 24 (cimientos y reproductor Angular), SPEC 25 (resto de pantallas), SPEC 26 (auth, guardado y contacto), SPEC 27 (staging en Vercel), SPEC 17 (medidas de seguridad), SPEC 20 (endurecer auth: IP y origen)
 > **Fecha:** 2026-11-27
@@ -146,19 +146,19 @@ Un commit por paso (`28-angular-cambio-produccion: Paso N`).
 
 ## Criterios de aceptación
 
-- [ ] `angular/vercel.json` no contiene `X-Robots-Tag` y mantiene las tres cabeceras de seguridad.
-- [ ] El proyecto Vercel de Angular sirve con SSR contra Supabase prod, desplegado desde `master`; no existe un tercer proyecto.
-- [ ] La respuesta de `GET /api/games/snake` en Angular coincide en `best` y `plays` con Next prod.
-- [ ] Smoke manual de escrituras completado por el usuario (registro, login email/usuario/Google/GitHub, recuperación, guardado, perfil, contacto, borrar cuenta de prueba).
-- [ ] Cabeceras de seguridad en HTML, `/api/*` y estáticos; sin `x-powered-by`; ruta desconocida → 404; `/perfil` sin sesión → 302 a `/login`.
-- [ ] El navegador no llama a Supabase y ningún secreto aparece en el JS servido.
-- [ ] La URL de Next responde 307 a la misma ruta y query en Angular.
-- [ ] Supabase prod: Site URL = Angular y Redirect URLs de Angular y de Next presentes; `verify-prod.sql` coincide con la línea base.
-- [ ] `npm run perf` contra prod ≥58 FPS con CPU ×6 en todos los casos (código 0).
-- [ ] Lighthouse de prod no es peor que el de la SPEC 27 y `security-auditor` sin hallazgos nuevos de severidad alta (o corregidos).
-- [ ] Claude no escribió en prod (solo `SELECT` con el rol de solo lectura).
-- [ ] El runbook incluye el rollback completo, sin claves ni tokens; `CLAUDE.md` y `README.md` actualizados y sincronizados.
-- [ ] `cd angular && ng build && ng test --watch=false && ng lint` OK y, en la raíz, `npm run lint && npm run build` OK.
+- [x] `angular/vercel.json` no contiene `X-Robots-Tag` y mantiene las tres cabeceras de seguridad.
+- [x] El proyecto Vercel de Angular sirve con SSR contra Supabase prod, desplegado desde `master`; no existe un tercer proyecto.
+- [x] La respuesta de `GET /api/games/snake` en Angular coincide en `best` y `plays` con Next prod.
+- [x] Smoke manual de escrituras completado por el usuario (registro, login email/usuario/Google/GitHub, recuperación, guardado, perfil, contacto, borrar cuenta de prueba).
+- [x] Cabeceras de seguridad en HTML, `/api/*` y estáticos; sin `x-powered-by`; ruta desconocida → 404; `/perfil` sin sesión → 302 a `/login`.
+- [x] El navegador no llama a Supabase y ningún secreto aparece en el JS servido.
+- [x] La URL de Next responde 307 a la misma ruta y query en Angular.
+- [x] Supabase prod: Site URL = Angular y Redirect URLs de Angular y de Next presentes; `verify-prod.sql` coincide con la línea base.
+- [x] `npm run perf` contra prod ≥58 FPS con CPU ×6 en todos los casos (código 0).
+- [x] Lighthouse de prod no es peor que el de la SPEC 27 y `security-auditor` sin hallazgos nuevos de severidad alta (o corregidos).
+- [x] Claude no escribió en prod (solo `SELECT` con el rol de solo lectura).
+- [x] El runbook incluye el rollback completo, sin claves ni tokens; `CLAUDE.md` y `README.md` actualizados y sincronizados.
+- [x] `cd angular && ng build && ng test --watch=false && ng lint` OK y, en la raíz, `npm run lint && npm run build` OK.
 
 ---
 
