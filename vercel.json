@@ -5,7 +5,7 @@
     {
       "source": "/:path*",
       "destination": "https://arkade-vault-eight.vercel.app/:path*",
-      "permanent": false
+      "permanent": true
     }
   ]
 }
