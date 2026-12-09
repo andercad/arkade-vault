@@ -14,10 +14,7 @@
     ]
   },
   "enabledPlugins": {
-    "security-guidance@claude-plugins-official": true,
-    "chrome-devtools-mcp@claude-plugins-official": true,
-    "playwright@claude-plugins-official": true,
-    "angular-skills@ai-tools": true,
-    "angular@ai-tools": true
+    "typescript-lsp@claude-plugins-official": true,
+    "security-guidance@claude-plugins-official": true
   }
 }
