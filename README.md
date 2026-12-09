@@ -31,7 +31,7 @@ Lista detallada de juegos (desde la BD): `references/implemented-games.md`.
 
 ## App Angular (SPEC 24-29)
 
-Migración de Next.js a Angular en seis specs, con las dos apps conviviendo (Next sigue siendo la app desplegada hasta la SPEC 28): 24 cimientos y reproductor, 25 resto de pantallas, 26 auth/guardado/contacto, 27 staging en Vercel, 28 cambio de producción con rollback, 29 retirada de Next y tooling. Motivo: formativo (Angular moderno sobre un producto real) y alineación con el stack Angular del equipo.
+Migración de Next.js a Angular en seis specs, con las dos apps conviviendo (producción es Angular desde la SPEC 28; Next solo redirige y sirve de rollback hasta la SPEC 29): 24 cimientos y reproductor, 25 resto de pantallas, 26 auth/guardado/contacto, 27 staging en Vercel, 28 cambio de producción con rollback, 29 retirada de Next y tooling. Motivo: formativo (Angular moderno sobre un producto real) y alineación con el stack Angular del equipo.
 
 La SPEC 24 crea `angular/` (Angular 22, SSR, standalone, signals, zoneless) y sirve `/juegos/:id/jugar` con el mismo reproductor que Next (canvas, HUD, skins, pausa, fin y mando táctil MK-II) para los 5 juegos. Reutiliza los motores de `lib/` por el alias `@/lib/*` y el CSS de `app/globals.css`. Un BFF en el Express del SSR lee el catálogo de Supabase: el navegador no habla con la BD. Mientras duran las SPEC 24-29, los cambios en reproductor, mando táctil y HUD exigen paridad en las dos apps.
 
@@ -50,7 +50,7 @@ ng test --watch=false          # tests unitarios (Vitest)
 ng lint                        # angular-eslint + jsdoc + accesibilidad de plantillas
 ```
 
-Variables en `angular/.env` (ignorado por git): `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` (los mismos valores que `NEXT_PUBLIC_SUPABASE_*`). Para medir el perf de Angular: `PERF_URL=http://localhost:4300 npm run perf` desde la raíz, contra el build de producción (no `ng serve`). SPEC 27: staging público en Vercel (segundo proyecto, Root Directory `angular/`, Supabase dev, `X-Robots-Tag: noindex`); pasos en `references/deploy/staging-angular-runbook.md`; `PERF_URL=<staging> npm run perf` lo mide (`PERF_BYPASS` solo si un staging futuro tuviera protección).
+Variables en `angular/.env` (ignorado por git): `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` (los mismos valores que `NEXT_PUBLIC_SUPABASE_*`). Para medir el perf de Angular: `PERF_URL=http://localhost:4300 npm run perf` desde la raíz, contra el build de producción (no `ng serve`). SPEC 28: producción = este proyecto Vercel contra Supabase prod, sin `noindex`; `https://arkade-vault-nextjs.vercel.app` redirige con 307 a Angular y Next sigue desplegable para rollback hasta la SPEC 29 (cambio, smoke manual y rollback en `references/deploy/prod-runbook.md`). SPEC 27 (staging retirado): staging público en Vercel (segundo proyecto, Root Directory `angular/`, Supabase dev, `X-Robots-Tag: noindex`); pasos en `references/deploy/staging-angular-runbook.md`; `PERF_URL=<staging> npm run perf` lo mide (`PERF_BYPASS` solo si un staging futuro tuviera protección).
 
 ## Código compartido
 
@@ -128,6 +128,7 @@ Luego abre `http://192.168.1.50:3000` en el móvil (la IP sale de `ipconfig`). R
 | `25-angular-resto-de-pantallas.md`             | Angular: home, biblioteca, detalle, salón de la fama, about y login (solo UI), nav completo y BFF con 5 endpoints                        |
 | `26-angular-auth-guardado-y-contacto.md`       | Angular: sesión en el BFF (cookies httpOnly), login/registro/OAuth/recuperación, guardado de puntuación, `/perfil` y contacto con Resend |
 | `27-angular-staging-vercel.md`                 | Angular en Vercel como staging público (`noindex`, Supabase dev): `angular/vercel.json`, runbook, `PERF_BYPASS` y auditorías contra la URL |
+| `28-angular-cambio-produccion.md`              | Angular pasa a producción (Supabase prod, sin `noindex`), la URL de Next redirige (307) y rollback documentado en `references/deploy/prod-runbook.md` |
 | `game-jam/frogger/01-frogger-core.md`          | Frogger: motor TS en `lib/frogger/` (carretera, río, casas, vidas, tiempo)                                                               |
 | `game-jam/frogger/02-frogger-platform.md`      | Frogger en la plataforma: registro, migración `0008`, portada, pausa (botón + `P`/`Esc`) y guardado                                      |
 | `game-jam/frogger/03-frogger-hazards-audio.md` | Frogger: peligros extra y audio (pendiente de implementar)                                                                               |
