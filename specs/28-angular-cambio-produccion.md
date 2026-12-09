@@ -33,7 +33,7 @@ Se mantiene la **congelación de la UI** de la SPEC 24: esta spec no toca reprod
   - **Site URL:** la URL de Angular.
   - **Redirect URLs:** añadir `<ANGULAR_URL>/auth/callback` y `<ANGULAR_URL>/auth/reset-password`; las de Next se mantienen hasta la SPEC 29 para que el rollback no exija tocar Supabase.
   - Google y GitHub no requieren cambios (su callback es el de Supabase).
-  - Sin migraciones: prod ya tiene el esquema de Next (0001-0014). Se comprueba con `references/deploy/verify-prod.sql` contra la línea base.
+  - Sin esquema nuevo. Corrección en el Paso 3: `verify-prod.sql` mostró prod en 0012 (`scores insert anónimo`, sin `sync_scores_player_name`), no en 0014; el usuario pega a mano las migraciones existentes `0013` y `0014` antes del merge. Se comprueba con `references/deploy/verify-prod.sql` contra la línea base.
 - **Orden del cambio:**
   1. _Production Branch_ del proyecto Angular = rama de la spec (como en la SPEC 27).
   2. Variables Production → valores de prod y redeploy.

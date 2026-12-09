@@ -78,7 +78,7 @@ No se toca salvo el redirect de `vercel.json` (SPEC 28). Sus variables actuales 
 
 ## 5. Cambio a Angular (SPEC 28)
 
-Prod ya tiene el esquema de Next (migraciones 0001-0014): **sin migraciones**. Comprobar con `verify-prod.sql` contra la línea base de abajo.
+Sin esquema nuevo, pero **prod debe estar en 0014** antes del cambio: `prod-setup.sql` solo llega a 0012, así que hay que haber pegado a mano `0013_scores_solo_usuarios.sql` y `0014_sync_player_name.sql` (ver arriba). Comprobar con `verify-prod.sql` contra la línea base de abajo: debe salir `scores insert usuario` y la función `sync_scores_player_name`.
 
 ### 5.1 Orden del cambio
 
@@ -118,16 +118,16 @@ Claude no escribe en prod. Usa una cuenta de prueba y márcala al terminar:
 
 | Prueba                          | Cómo                                                                              | Hecho |
 | ------------------------------- | --------------------------------------------------------------------------------- | ----- |
-| Crear cuenta                    | `/login` → crear cuenta; llega el email de confirmación con enlace a `<ANGULAR_URL>` | [ ]   |
-| Login por email                 | iniciar sesión con el email                                                       | [ ]   |
-| Login por usuario               | cerrar sesión e iniciar con el username                                           | [ ]   |
-| Google                          | "Continuar con Google"; vuelve a `/` con sesión                                   | [ ]   |
-| GitHub                          | "Continuar con GitHub"; vuelve a `/` con sesión                                   | [ ]   |
-| Recuperar contraseña            | "¿Olvidaste tu contraseña?"; el email lleva a `/auth/reset-password`; cambiarla   | [ ]   |
-| Guardar puntuación              | con sesión, jugar y terminar; aparece en el leaderboard y en el Salón de la fama  | [ ]   |
-| `/perfil`                       | cambiar username y cambiar contraseña (pide la actual)                            | [ ]   |
-| Contacto                        | enviar el formulario de `/about`; llega al `CONTACT_TO_EMAIL`                     | [ ]   |
-| Borrar la cuenta de prueba      | `/perfil` → Zona peligrosa → Eliminar cuenta; vuelve a `/?cuenta=eliminada`       | [ ]   |
+| Crear cuenta                    | `/login` → crear cuenta; llega el email de confirmación con enlace a `<ANGULAR_URL>` | [x]   |
+| Login por email                 | iniciar sesión con el email                                                       | [x]   |
+| Login por usuario               | cerrar sesión e iniciar con el username                                           | [x]   |
+| Google                          | "Continuar con Google"; vuelve a `/` con sesión                                   | [x]   |
+| GitHub                          | "Continuar con GitHub"; vuelve a `/` con sesión                                   | [x]   |
+| Recuperar contraseña            | "¿Olvidaste tu contraseña?"; el email lleva a `/auth/reset-password`; cambiarla   | [x]   |
+| Guardar puntuación              | con sesión, jugar y terminar; aparece en el leaderboard y en el Salón de la fama  | [x]   |
+| `/perfil`                       | cambiar username y cambiar contraseña (pide la actual)                            | [x]   |
+| Contacto                        | enviar el formulario de `/about`; llega al `CONTACT_TO_EMAIL`                     | [x]   |
+| Borrar la cuenta de prueba      | `/perfil` → Zona peligrosa → Eliminar cuenta; vuelve a `/?cuenta=eliminada`       | [x]   |
 | Cascada                         | `select count(*) from public.profiles where username = '<USERNAME>'` y lo mismo en `scores` (por `player_name`) → 0 | [ ]   |
 
 Quien tenía sesión en Next debe iniciarla de nuevo en Angular (cookies por dominio): aceptado.
@@ -219,6 +219,7 @@ postgresql://claude_reader.<PROJECT_REF>:<PASSWORD>@aws-0-<region>.pooler.supaba
 ext      pg_stat_statements, pgcrypto, plpgsql, supabase_vault, unaccent, uuid-ossp
 func     email_for_username secdef=true anon=false auth=false service=true
 func     handle_new_user    secdef=true anon=false auth=false service=true
+func     sync_scores_player_name secdef=true anon=false auth=false service=true   (tras 0014)
 func     rls_auto_enable    secdef=true anon=false auth=false service=true   (solo si existe en prod)
 game     arkanoid ARCADE green | asteroids SHOOTER magenta | frogger ARCADE green
          snake ARCADE green | tetris PUZZLE cyan
