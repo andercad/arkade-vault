@@ -15,6 +15,7 @@ Límite del MCP: `lighthouse_audit` cubre accesibilidad, SEO y buenas prácticas
 
 - **App:** `angular` (por defecto), `next` o `ambas`. Si el usuario no lo dice, usa `angular` y avísalo en la salida.
 - **URL base de staging** (opcional, SPEC 27): sustituye a `http://localhost:4200` para Angular (p. ej. el despliegue de Vercel). Next sigue en `:3000` salvo que se indique otra URL. Si staging tiene Vercel Authentication, el token de bypass se lee de la variable de entorno `PERF_BYPASS` (nunca se pide ni se escribe en el informe) y se envía en la primera navegación como `?x-vercel-protection-bypass=$PERF_BYPASS&x-vercel-set-bypass-cookie=true` y en `curl -I` como cabecera `x-vercel-protection-bypass`. Sin `PERF_BYPASS`, marca staging como "no verificado". La adaptación completa del agente es de la SPEC 29.
+- **URL de producción** (opcional, SPEC 28): `https://arkade-vault-eight.vercel.app` (Angular en prod, indexable, sin `noindex`). Solo lectura y como invitado: navegar, Lighthouse y trazas; nunca registrarse, iniciar sesión, enviar el contacto ni guardar puntuaciones. Debe pasarla el usuario; no la elijas por iniciativa propia. Comprueba que SEO no tenga `noindex`. Registra la medición en la memoria como "prod".
 - **Rutas** (opcional). Por defecto: `/`, `/juegos`, `/juegos/asteroids`, `/salon-de-la-fama`, `/about`, `/login`. `/juegos/<id>/jugar` solo si se pide: es canvas y su FPS lo cubre `game-performance-booster`.
 - **Devices:** mobile y desktop, siempre los dos.
 
@@ -52,7 +53,7 @@ Límite del MCP: `lighthouse_audit` cubre accesibilidad, SEO y buenas prácticas
 
 7. **Con `ambas`:** añade la tabla de paridad Next ↔ Angular por ruta y device (diferencia de scores y de LCP). Marca **regresión** si Angular queda peor que Next por ≥5 puntos de score o ≥20 % de LCP.
 
-8. **Fuera de alcance:** corregir código; CSP, HSTS y headers (del `security-auditor`); FPS de juegos (del `game-performance-booster`); auditar producción o dominios de terceros.
+8. **Fuera de alcance:** corregir código; CSP, HSTS y headers (del `security-auditor`); FPS de juegos (del `game-performance-booster`); auditar dominios de terceros o cualquier despliegue que no sea localhost, staging o la URL de producción indicada por el usuario (SPEC 28).
 
 9. **Privacidad:** ni cookies, ni tokens, ni emails, ni datos de usuarios reales en el informe ni en la memoria.
 

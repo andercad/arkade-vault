@@ -61,6 +61,15 @@
 | BD    | Tras SPEC 27: advisors, RLS, policies, funciones, rollback, deriva | ✅ | advisors solo `auth_leaked_password_protection` (aceptado) + INFO `unused_index`; RLS 3/3, `game_stats` invoker; policies sin `true` en write, insert = `scores insert usuario`; 4 DEFINER con search_path y solo `service_role`; `ensure_rls`=O; `user_id` not null + FK cascade; anon insert → 42501, `email_for_username` anon → 42501 (authenticated con id ajeno no repetido: policies sin cambios); 14 migraciones ↔ 14 archivos | 2026-11-27 14:11 |
 | BD    | Logs Auth (429/IP)                                         | 🟡     | `auth_logs` sin campos de estado/IP legibles (129 eventos en 24 h); no concluyente                                  | 2026-11-27 14:11 |
 | Panel | Redirect URLs de staging (`/auth/callback`, `/auth/reset-password`), `SITE_URL` en Vercel, rate limit, IP forwarding, Confirm email, Google/GitHub | manual | confirmar en panel Supabase y en variables de Vercel | 2026-11-27 14:11 |
+| App   | PROD Angular (SPEC 28): 3 headers en `/`, `/api/games`, estático, `/perfil`, 404, `/api/*` 404 | ✅ | `curl -I` https://arkade-vault-eight.vercel.app: nosniff, DENY, strict-origin-when-cross-origin en todos (`angular/vercel.json:10-19`) | 2026-12-09 17:44 |
+| App   | PROD: sin `x-powered-by`, sin `x-robots-tag`               | ✅     | ausentes en todas las rutas probadas (`server.ts:41` desactiva x-powered-by); `server: Vercel`                      | 2026-12-09 17:44 |
+| App   | PROD: `/perfil` sin cookie                                 | ✅     | 302 `Location: /login`                                                                                              | 2026-12-09 17:44 |
+| App   | PROD: CSRF `/api/*`                                        | ✅     | POST sin Origin 403; Origin ajeno 403 (POST/PATCH/DELETE); Origin propio + text/plain 415; `/api/scores` sin sesión 401; `/api/auth/me` `{"user":null}` + `private, no-store` | 2026-12-09 17:44 |
+| App   | PROD: secretos en JS servido                               | ✅     | HTML `/` y `/login` + 22 JS (~469 KB): 0 coincidencias de `SUPABASE_SECRET_KEY`/`RESEND_API_KEY`/`sb_secret`/`service_role`/`re_…` | 2026-12-09 17:44 |
+| App   | PROD: 307 del proyecto Next antiguo                        | ✅     | `arkade-vault-nextjs.vercel.app/juegos?x=1` → 307 `Location: https://arkade-vault-eight.vercel.app/juegos?x=1` (temporal, conserva ruta y query; `vercel.json` raíz) | 2026-12-09 17:44 |
+| App   | PROD: cookies `Secure` reales                              | 🟡     | código `secure: env.secureCookies` (`supabase.ts:52`); `Set-Cookie` real no verificado (requiere login, prohibido)  | 2026-12-09 17:44 |
+| BD    | PROD: advisors, RLS, policies, funciones (`verify-prod.sql`) | n/a  | no verificado: MCP solo dev; lo verifica el usuario con `references/deploy/verify-prod.sql`                         | 2026-12-09 17:44 |
+| Panel | PROD: `SITE_URL`, Redirect URLs prod, IP forwarding, Confirm email, rate limit, Google/GitHub | manual | confirmar en Vercel y panel Supabase de prod | 2026-12-09 17:44 |
 
 Leyenda: `✅` correcto · `❌` hallazgo · `🟡` aceptado/parcial · `manual` confirmar en panel · `n/a` no aplica
 
@@ -75,6 +84,7 @@ Leyenda: `✅` correcto · `❌` hallazgo · `🟡` aceptado/parcial · `manual`
 | 2026-11-26 17:16 | Auditoría migración 0014 (sync player_name): función DEFINER con search_path y sin EXECUTE, trigger acotado, sin abuso vía RPC/RLS, sin regresiones SPEC 16/17/18; 0 hallazgos nuevos | 2 Bajo previos (sin cambios) |
 | 2026-11-26 (re-verificación) | Cerrado hallazgo JSON mal formado: `apiErrorHandler` ya montado; `curl` con `{bad` → 400 JSON sin traza. `clientIp` sigue abierto (corrección en SPEC 27) | 1 Bajo (`clientIp`, SPEC 27) |
 | 2026-11-27 14:11 | SPEC 27 paso 4, staging Angular en Vercel (URL pública): headers + noindex sin duplicados, sin x-powered-by, `/perfil` 302, CSRF 403/415, sin secretos en el JS servido, `check:secret-client` y audit OK; BD sin cambios ni regresiones; Next no verificado | 1 Bajo previo (`clientIp`, sin cambios) |
+| 2026-12-09 17:44 | SPEC 28, prod Angular (solo curl invitado + código): headers, sin x-powered-by/x-robots-tag, `/perfil` 302, CSRF 403/415, 0 secretos en JS, 307 desde Next OK; BD prod no verificada | 1 Bajo previo (`clientIp`) |
 
 ## Hallazgos abiertos
 
