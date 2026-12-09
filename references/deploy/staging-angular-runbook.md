@@ -1,5 +1,7 @@
 # Runbook: staging Angular en Vercel (SPEC 27)
 
+> **Histórico.** El staging se retiró en la SPEC 28: el proyecto de Vercel de Angular pasó a producción contra Supabase prod, sin `noindex`. El procedimiento vigente está en `prod-runbook.md`. Este archivo se conserva como referencia de la configuración del proyecto (apartado 1) y de las comprobaciones.
+
 Claude **no** tiene acceso a Vercel. Todo lo haces tú en los paneles. Staging usa Supabase **dev** y convive con Next, que sigue en producción (su proyecto de Vercel no se toca).
 
 Placeholders: `<STAGING_URL>` (origen público de staging, p. ej. `https://arcade-vault-angular.vercel.app`, sin `/` final), `<STAGING_HOST>` (la misma URL sin `https://`), `<SPEC_BRANCH>` (`spec-27-angular-staging-vercel`).
