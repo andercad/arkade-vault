@@ -4,6 +4,9 @@
 .playwright-screenshots
 !.playwright-screenshots/.gitkeep
 
+# informes completos de Lighthouse (agente lighthouse-auditor)
+.lighthouse-reports/
+
 # dependencies
 /node_modules
 /.pnp
@@ -36,6 +39,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.template
 
 # vercel
 .vercel
@@ -46,3 +50,8 @@ supabase/.temp/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# angular (SPEC 24)
+/angular/.angular/
+/angular/dist/
+/angular/node_modules/
