@@ -1,5 +1,7 @@
-.next
 node_modules
+.angular
+dist
+coverage
 references
 package-lock.json
 .playwright-mcp
