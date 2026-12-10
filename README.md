@@ -81,21 +81,18 @@ Cachés de canvas `lib/canvas-cache.ts` (capa estática y sprites con glow, SPEC
 - `npm run build` / `npm start` — production build / serve
 - `npm run lint` — ESLint (flat config, `eslint.config.mjs`)
 - `npm run check:secret-client` — falla si `createAuthActionClient` (clave secreta) se usa con `.from(`/`.rpc(` en `app/` o `lib/` (SPEC 20)
-- `npm run perf` — mide FPS y JS/frame de los 5 juegos × skins con CPU ×1/×6 (Playwright, Chromium con ventana; requiere `npm run dev` activo; `PERF_URL`, `PERF_GAMES=a,b`, `PERF_HEADLESS=1`); sale con código 1 si algún caso con ×6 queda <58 FPS (SPEC 14)
+- `npm run perf` — mide FPS y JS/frame de los 5 juegos × skins con CPU ×1/×6 (Playwright, Chromium con ventana; requiere `npm start` activo en `:4200` o un build servido con `PORT` y `PERF_URL`; `PERF_URL`, `PERF_GAMES=a,b`, `PERF_HEADLESS=1`); sale con código 1 si algún caso con ×6 queda <58 FPS (SPEC 14)
 - No test runner configured.
 
 ### Probar en el móvil por LAN
 
-Para abrir `npm run dev` desde un móvil en la misma red, Next bloquea por defecto los orígenes que no son `localhost`. Permite la IP de tu equipo con `ALLOWED_DEV_ORIGINS` (lista separada por comas; vacío por defecto, sin cambios de comportamiento):
+Para abrir el dev server desde un móvil en la misma red, escucha en todas las interfaces y permite la IP de tu equipo (sale de `ipconfig`):
 
 ```bash
-# PowerShell
-$env:ALLOWED_DEV_ORIGINS = "192.168.1.50"; npm run dev
-# bash
-ALLOWED_DEV_ORIGINS=192.168.1.50 npm run dev
+npx ng serve --host 0.0.0.0 --allowed-hosts 192.168.1.50
 ```
 
-Luego abre `http://192.168.1.50:3000` en el móvil (la IP sale de `ipconfig`). Reinicia el servidor si cambias la variable.
+Luego abre `http://192.168.1.50:4200` en el móvil. Para servir el build (`PORT=4300 node dist/arcade-vault-angular/server/server.mjs`) desde otro host, añádelo también a `security.allowedHosts` de `angular.json` y recompila.
 
 ## Specs (`specs/`)
 

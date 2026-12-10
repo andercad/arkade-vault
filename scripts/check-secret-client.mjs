@@ -1,12 +1,10 @@
-// SPEC 20: createAuthActionClient() usa la clave secreta (salta RLS). Solo vale
-// para llamadas `auth.*`; falla si en app/ o lib/ su cliente llama a .from( o .rpc(.
-// Heurística por archivo (no sigue el cliente si se pasa a otras funciones).
+// Clave secreta fuera del cliente (SPEC 20/26/29). Los clientes de clave secreta de
+// `src/server` (`authClient`, `adminClient`) solo pueden usarse con `auth.*` y
+// `rpc('email_for_username')`, y el build del navegador no puede llevar sus variables.
 // Uso: npm run check:secret-client
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
-const ROOTS = ["app", "lib"];
-const DEFINITION = join("lib", "supabase", "server.ts");
 const EXT = /\.(ts|tsx|mjs|js)$/;
 
 function* walk(dir) {
@@ -19,45 +17,10 @@ function* walk(dir) {
 
 const violations = [];
 
-for (const root of ROOTS) {
-  for (const file of walk(root)) {
-    if (file === DEFINITION) continue;
-    const src = readFileSync(file, "utf8");
-    if (!src.includes("createAuthActionClient")) continue;
-
-    const lines = src.split("\n");
-    // Variables que reciben el cliente: const x = await createAuthActionClient()
-    const vars = new Set();
-    for (const m of src.matchAll(
-      /(?:const|let|var)\s+(\w+)\s*=\s*(?:await\s+)?createAuthActionClient\s*\(/g,
-    )) {
-      vars.add(m[1]);
-    }
-
-    lines.forEach((line, i) => {
-      const report = (what) =>
-        violations.push(`${relative(".", file)}:${i + 1}  ${what}`);
-      // Uso directo encadenado: (await createAuthActionClient()).from(
-      if (
-        /createAuthActionClient\s*\([^)]*\)\s*\)?\s*\.(from|rpc)\s*\(/.test(
-          line,
-        )
-      ) {
-        report("createAuthActionClient() con .from(/.rpc(");
-      }
-      for (const v of vars) {
-        if (new RegExp(`\\b${v}\\s*\\.(from|rpc)\\s*\\(`).test(line)) {
-          report(`'${v}' (clave secreta) con .from(/.rpc(`);
-        }
-      }
-    });
-  }
-}
-
-// SPEC 26: app Angular. Los clientes de clave secreta (`authClient` = auth.*,
+// Los clientes de clave secreta (`authClient` = auth.*,
 // `adminClient` = email_for_username + auth.admin) llegan inyectados (`deps.authClient(...)`)
 // y las cadenas ocupan varias líneas, así que se analiza el archivo entero.
-const ANGULAR_SERVER = join("angular", "src", "server");
+const ANGULAR_SERVER = join("src", "server");
 const ANGULAR_DEFINITION = join(ANGULAR_SERVER, "supabase.ts");
 const ANGULAR_SPEC = /\.spec\.ts$/;
 const SECRET_FACTORY =
@@ -72,7 +35,7 @@ function checkAngularServer() {
   try {
     files = [...walk(ANGULAR_SERVER)];
   } catch {
-    return; // sin angular/src/server (p. ej. checkout parcial)
+    return; // sin src/server (p. ej. checkout parcial)
   }
   for (const file of files) {
     if (file === ANGULAR_DEFINITION || ANGULAR_SPEC.test(file)) continue;
@@ -114,7 +77,7 @@ function checkAngularServer() {
 }
 
 // El navegador nunca debe llevar claves del servidor (nombres de variable) en el build.
-const BROWSER_DIST = join("angular", "dist", "arcade-vault-angular", "browser");
+const BROWSER_DIST = join("dist", "arcade-vault-angular", "browser");
 const FORBIDDEN_IN_BUNDLE = ["SUPABASE_SECRET_KEY", "RESEND_API_KEY"];
 
 function checkAngularBundle() {
@@ -145,9 +108,9 @@ if (violations.length) {
   for (const v of violations) console.error("  " + v);
   process.exit(1);
 }
-console.log("✓ Clave secreta solo con auth.* (app/, lib/, angular/src/server)");
+console.log("✓ Clave secreta solo con auth.* (src/server)");
 console.log(
   bundleChecked
-    ? "✓ Sin claves de servidor en angular/dist/**/browser"
-    : "· angular/dist sin compilar: bundle no comprobado",
+    ? "✓ Sin claves de servidor en dist/**/browser"
+    : "· dist sin compilar: bundle no comprobado",
 );
