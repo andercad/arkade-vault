@@ -77,7 +77,7 @@ function checkAngularServer() {
 }
 
 // El navegador nunca debe llevar claves del servidor (nombres de variable) en el build.
-const BROWSER_DIST = join("dist", "arcade-vault-angular", "browser");
+const BROWSER_DIST = join("dist", "arcade-vault", "browser");
 const FORBIDDEN_IN_BUNDLE = ["SUPABASE_SECRET_KEY", "RESEND_API_KEY"];
 
 function checkAngularBundle() {

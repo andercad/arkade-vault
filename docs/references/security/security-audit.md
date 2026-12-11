@@ -1,6 +1,6 @@
 # Auditorías de seguridad — Estado
 
-> Mantenido por el agente `security-auditor`. Solo lectura sobre BD y código. Referencias: `specs/16-autenticacion.md`, `specs/17-medidas-seguridad.md`, `references/security/security-checklist.md`.
+> Mantenido por el agente `security-auditor`. Solo lectura sobre BD y código. Referencias: `docs/specs/16-autenticacion.md`, `docs/specs/17-medidas-seguridad.md`, `docs/references/security/security-checklist.md`.
 
 ## Estado por check
 
@@ -68,7 +68,7 @@
 | App   | PROD: secretos en JS servido                               | ✅     | HTML `/` y `/login` + 22 JS (~469 KB): 0 coincidencias de `SUPABASE_SECRET_KEY`/`RESEND_API_KEY`/`sb_secret`/`service_role`/`re_…` | 2026-12-09 17:44 |
 | App   | PROD: 307 del proyecto Next antiguo                        | ✅     | `arkade-vault-nextjs.vercel.app/juegos?x=1` → 307 `Location: https://arkade-vault-eight.vercel.app/juegos?x=1` (temporal, conserva ruta y query; `vercel.json` raíz) | 2026-12-09 17:44 |
 | App   | PROD: cookies `Secure` reales                              | 🟡     | código `secure: env.secureCookies` (`supabase.ts:52`); `Set-Cookie` real no verificado (requiere login, prohibido)  | 2026-12-09 17:44 |
-| BD    | PROD: advisors, RLS, policies, funciones (`verify-prod.sql`) | n/a  | no verificado: MCP solo dev; lo verifica el usuario con `references/deploy/verify-prod.sql`                         | 2026-12-09 17:44 |
+| BD    | PROD: advisors, RLS, policies, funciones (`verify-prod.sql`) | n/a  | no verificado: MCP solo dev; lo verifica el usuario con `docs/references/deploy/verify-prod.sql`                         | 2026-12-09 17:44 |
 | Panel | PROD: `SITE_URL`, Redirect URLs prod, IP forwarding, Confirm email, rate limit, Google/GitHub | manual | confirmar en Vercel y panel Supabase de prod | 2026-12-09 17:44 |
 
 Leyenda: `✅` correcto · `❌` hallazgo · `🟡` aceptado/parcial · `manual` confirmar en panel · `n/a` no aplica

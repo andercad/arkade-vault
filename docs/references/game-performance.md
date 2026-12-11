@@ -1,6 +1,6 @@
 # Performance por juego — Estado
 
-> Mantenido por el agente `game-performance-booster`. Un juego por corrida. Referencia: `specs/14-revision-performance.md`. Línea base medida el 2026-11-18 (Playwright, dev server, 3 s por skin).
+> Mantenido por el agente `game-performance-booster`. Un juego por corrida. Referencia: `docs/specs/14-revision-performance.md`. Línea base medida el 2026-11-18 (Playwright, dev server, 3 s por skin).
 
 ## Estado por juego
 

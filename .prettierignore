@@ -2,7 +2,7 @@ node_modules
 .angular
 dist
 coverage
-references
+docs/references
 package-lock.json
 .playwright-mcp
 .playwright-screenshots

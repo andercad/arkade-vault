@@ -17,13 +17,13 @@ Current branch:
 !`git branch --show-current`
 
 Specs available in this folder:
-!`ls specs/ 2>/dev/null || echo "The specs/ folder does not exist"`
+!`ls docs/specs/ 2>/dev/null || echo "The docs/specs/ folder does not exist"`
 
 Game-jam specs:
-!`ls specs/game-jam/* 2>/dev/null || echo "No game-jam specs"`
+!`ls docs/specs/game-jam/* 2>/dev/null || echo "No game-jam specs"`
 
 Branch-creation config:
-!`cat specs/.spec-config.yml 2>/dev/null || echo "AutoCreateBranch: true (default, no config file)"`
+!`cat docs/specs/.spec-config.yml 2>/dev/null || echo "AutoCreateBranch: true (default, no config file)"`
 
 ---
 
@@ -37,7 +37,7 @@ El argumento recibido es: `$ARGUMENTS`
 
 1. Lee `.claude/skills/spec-impl/SKILL.md` (fuente única de verdad).
 2. Sigue sus Fases 1-4 **al pie de la letra** usando `$ARGUMENTS` como argumento: identificar spec, validar Estado "Aprobado", rama `spec-NN-slug`, resumen, implementación paso a paso con pausas, sin commits automáticos.
-3. Única extensión: en su Fase 1, busca la spec también en `specs/game-jam/*/`.
+3. Única extensión: en su Fase 1, busca la spec también en `docs/specs/game-jam/*/`.
 4. Si `/spec-impl` se detiene (spec no aprobada, cambios pendientes, ambigüedad, falta de confirmación…), **detente tú también**. No lances agentes.
 
 ### Fase 5 — Identificar el juego
@@ -65,4 +65,4 @@ Lanza `Agent` con `subagent_type: "skin-designer"`. Prompt: juego `<game-id>`, s
 
 ### Cierre
 
-Resumen conciso: spec, rama, archivos tocados por cada agente, filas actualizadas en `references/games-with-themes.md`, `references/games-mobile-status.md` y `references/game-performance.md`. Recuerda al usuario: verificar criterios de aceptación, pasar Estado → Implementado y hacer los commits él mismo (no commitear sin petición explícita).
+Resumen conciso: spec, rama, archivos tocados por cada agente, filas actualizadas en `docs/references/games-with-themes.md`, `docs/references/games-mobile-status.md` y `docs/references/game-performance.md`. Recuerda al usuario: verificar criterios de aceptación, pasar Estado → Implementado y hacer los commits él mismo (no commitear sin petición explícita).

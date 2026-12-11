@@ -14,14 +14,14 @@ Placeholders: `<PROD_REF>` (Project Settings → General → Reference ID), `<AN
 ## 1. Base de datos (SQL Editor de prod)
 
 1. Opcional, comprobar que prod está vacío: `select count(*) from information_schema.tables where table_schema = 'public';` → debe dar 0.
-2. Copiar **todo** `references/deploy/prod-setup.sql`, pegarlo en SQL Editor y ejecutar. Una sola vez (si se repite, falla porque las tablas ya existen).
-3. Ejecutar `references/deploy/verify-prod.sql` y comparar con la línea base de abajo.
+2. Copiar **todo** `docs/references/deploy/prod-setup.sql`, pegarlo en SQL Editor y ejecutar. Una sola vez (si se repite, falla porque las tablas ya existen).
+3. Ejecutar `docs/references/deploy/verify-prod.sql` y comparar con la línea base de abajo.
 
 El script equivale a las migraciones 0001-0012 consolidadas. No deja historial de migraciones en prod: los cambios futuros se aplican pegando el SQL nuevo en el SQL Editor.
 
 ### Migración 0013 (SPEC 18): solo con sesión se guarda puntuación
 
-`prod-setup.sql` (0001-0012) **no** la incluye. Pegar a mano `supabase/migrations/0013_scores_solo_usuarios.sql` en el SQL Editor de prod **antes o junto al despliegue** de la UI de SPEC 18. **Borra de forma irreversible** las puntuaciones con `user_id is null`: si se quieren conservar, exportarlas antes (`select * from public.scores where user_id is null;`). Después, `verify-prod.sql` debe mostrar la policy `scores insert usuario` (y no `scores insert anónimo`).
+`prod-setup.sql` (0001-0012) **no** la incluye. Pegar a mano `docs/supabase/migrations/0013_scores_solo_usuarios.sql` en el SQL Editor de prod **antes o junto al despliegue** de la UI de SPEC 18. **Borra de forma irreversible** las puntuaciones con `user_id is null`: si se quieren conservar, exportarlas antes (`select * from public.scores where user_id is null;`). Después, `verify-prod.sql` debe mostrar la policy `scores insert usuario` (y no `scores insert anónimo`).
 
 ## 2. Auth (panel prod → Authentication)
 

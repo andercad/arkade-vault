@@ -17,10 +17,10 @@ Current branch:
 !`git branch --show-current`
 
 Specs available in this folder:
-!`ls specs/ 2>/dev/null || echo "The specs/ folder does not exist"`
+!`ls docs/specs/ 2>/dev/null || echo "The docs/specs/ folder does not exist"`
 
 Branch-creation config:
-!`cat specs/.spec-config.yml 2>/dev/null || echo "AutoCreateBranch: true (default, no config file)"`
+!`cat docs/specs/.spec-config.yml 2>/dev/null || echo "AutoCreateBranch: true (default, no config file)"`
 
 ---
 
@@ -36,13 +36,13 @@ The received argument is: `$ARGUMENTS`
 
 If `$ARGUMENTS` is empty:
 
-- List the files available in `specs/` (you already have them above).
+- List the files available in `docs/specs/` (you already have them above).
 - Ask the user to specify the exact name of the spec.
 - Stop and wait for an answer. Do not continue.
 
 If `$ARGUMENTS` has a value:
 
-- Look for the file in `specs/`. The user may have written the full name (`01-mvp-arkanoid`), only the number (`01`), or only the slug (`mvp-arkanoid`). Try to find the correct file in any of those cases.
+- Look for the file in `docs/specs/`. The user may have written the full name (`01-mvp-arkanoid`), only the number (`01`), or only the slug (`mvp-arkanoid`). Try to find the correct file in any of those cases.
 - If you do not find the file, show the available specs and ask the user to correct the name.
 - If you do find it, continue to Phase 2.
 
@@ -145,7 +145,7 @@ Once you have confirmed the state means `Approved`:
    ```
    ✅ Ready to implement.
 
-   Spec:   specs/NN-slug.md
+   Spec:   docs/specs/NN-slug.md
    Branch: spec-NN-slug  (active)   (← or the current branch, if no new branch was created)
    State:  Approved   (← echo back the actual value found in the spec)
    ```
@@ -217,7 +217,7 @@ in your repo's language) and make the final commit before merging this branch.
 ```
 /spec-impl 01-mvp-arkanoid
 
-  Phase 1  →  Finds specs/01-mvp-arkanoid.md
+  Phase 1  →  Finds docs/specs/01-mvp-arkanoid.md
   Phase 2  →  Reads the state → "Approved" (or "Aprobado", etc.) → ✅ continues
   Phase 3  →  git checkout -b spec-01-mvp-arkanoid → git checkout spec-01-mvp-arkanoid
               Shows objective, scope, plan and criteria
@@ -226,10 +226,10 @@ in your repo's language) and make the final commit before merging this branch.
 
 /spec-impl 02-powerups  (state: Draft / Borrador)
 
-  Phase 1  →  Finds specs/02-powerups.md
+  Phase 1  →  Finds docs/specs/02-powerups.md
   Phase 2  →  Reads the state → "Draft" → ❌ stops
               Shows the standard error message
               Does not create branch, does not touch code
 ```
 
-**Branch creation is controlled by the `AutoCreateBranch` flag** in `specs/.spec-config.yml`. It defaults to `true` (create the branch automatically, as shown above). Set it to `false` to make Phase 3 ask `[y/N]` before creating the branch.
+**Branch creation is controlled by the `AutoCreateBranch` flag** in `docs/specs/.spec-config.yml`. It defaults to `true` (create the branch automatically, as shown above). Set it to `false` to make Phase 3 ask `[y/N]` before creating the branch.

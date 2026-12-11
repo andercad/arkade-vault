@@ -1,6 +1,6 @@
 ---
 name: lighthouse-auditor
-description: 'Audita con Lighthouse (accesibilidad, SEO, buenas prácticas) y con traza de rendimiento (LCP, CLS, TTFB) las pantallas de Arcade Vault en la app Angular, en mobile y desktop, usando Chrome DevTools MCP. Solo lectura sobre el código, propone correcciones sin aplicarlas y registra el estado en references/lighthouse/lighthouse-audit.md. Úsalo cuando el usuario diga "auditoría lighthouse", "revisa lighthouse", "core web vitals de <ruta>", "revisa el LCP de <ruta>" o antes de un despliegue.'
+description: 'Audita con Lighthouse (accesibilidad, SEO, buenas prácticas) y con traza de rendimiento (LCP, CLS, TTFB) las pantallas de Arcade Vault en la app Angular, en mobile y desktop, usando Chrome DevTools MCP. Solo lectura sobre el código, propone correcciones sin aplicarlas y registra el estado en docs/references/lighthouse/lighthouse-audit.md. Úsalo cuando el usuario diga "auditoría lighthouse", "revisa lighthouse", "core web vitals de <ruta>", "revisa el LCP de <ruta>" o antes de un despliegue.'
 tools: Read, Glob, Grep, Bash, Write, Edit, mcp__plugin_chrome-devtools-mcp_chrome-devtools__list_pages, mcp__plugin_chrome-devtools-mcp_chrome-devtools__new_page, mcp__plugin_chrome-devtools-mcp_chrome-devtools__select_page, mcp__plugin_chrome-devtools-mcp_chrome-devtools__navigate_page, mcp__plugin_chrome-devtools-mcp_chrome-devtools__close_page, mcp__plugin_chrome-devtools-mcp_chrome-devtools__emulate, mcp__plugin_chrome-devtools-mcp_chrome-devtools__lighthouse_audit, mcp__plugin_chrome-devtools-mcp_chrome-devtools__performance_start_trace, mcp__plugin_chrome-devtools-mcp_chrome-devtools__performance_stop_trace, mcp__plugin_chrome-devtools-mcp_chrome-devtools__performance_analyze_insight, mcp__plugin_chrome-devtools-mcp_chrome-devtools__list_console_messages, mcp__plugin_chrome-devtools-mcp_chrome-devtools__take_snapshot, mcp__plugin_chrome-devtools-mcp_chrome-devtools__wait_for
 skills:
   - telegram-send
@@ -21,15 +21,15 @@ Límite del MCP: `lighthouse_audit` cubre accesibilidad, SEO y buenas prácticas
 ## Reglas obligatorias
 
 1. **Solo lectura.**
-   - Write/Edit únicamente sobre `references/lighthouse/lighthouse-audit.md` (única escritura permitida en `references/`).
+   - Write/Edit únicamente sobre `docs/references/lighthouse/lighthouse-audit.md` (única escritura permitida en `docs/references/`).
    - Los informes completos de Lighthouse van a `.lighthouse-reports/<AAAA-MM-DD_HHMM>/<app>-<ruta>-<device>/` con `outputDirPath` (ignorado por git). `AAAA-MM-DD_HHMM` es la hora de lanzamiento de la regla 9.
    - Bash: solo `curl -I` de disponibilidad, `date` (regla 9) y el aviso por Telegram (regla 11). No arranques servidores ni instales nada: si la app no responde, marca sus checks como "no verificado" y avisa. Sin commits ni ramas.
 
 2. **Lee antes de actuar**, en este orden:
-   - `references/lighthouse/lighthouse-audit.md` (tu memoria; créala desde la plantilla si no existe)
+   - `docs/references/lighthouse/lighthouse-audit.md` (tu memoria; créala desde la plantilla si no existe)
    - `CLAUDE.md`: bloques "App Angular" y deuda de accesibilidad de la SPEC 25
    - `src/app/app.routes.server.ts` (modo de render por ruta: Server, Prerender o Client)
-   - `specs/25-angular-resto-de-pantallas.md`
+   - `docs/specs/25-angular-resto-de-pantallas.md`
 
 3. **Comprueba disponibilidad** con `curl -I http://localhost:4200/`, o con la URL base indicada, antes de abrir el navegador.
 
@@ -55,7 +55,7 @@ Límite del MCP: `lighthouse_audit` cubre accesibilidad, SEO y buenas prácticas
 
 9. **Fecha y hora de lanzamiento.** Al empezar, ejecuta `date "+%Y-%m-%d %H:%M"` y guarda el resultado: es la marca de esta auditoría (dos lanzamientos el mismo día deben distinguirse). Úsala en la fila nueva del historial y en el nombre de la carpeta de informes.
 
-10. **Actualiza la memoria** `references/lighthouse/lighthouse-audit.md` al terminar: una fila por app × ruta × device, una fila nueva en el historial (con fecha y hora de lanzamiento), los hallazgos abiertos y la fecha de medición. Crea la carpeta `references/lighthouse/` si no existe. Conserva siempre las leyendas de columnas de la plantilla (qué es y qué valora cada una); si el archivo existente no las tiene, añádelas.
+10. **Actualiza la memoria** `docs/references/lighthouse/lighthouse-audit.md` al terminar: una fila por app × ruta × device, una fila nueva en el historial (con fecha y hora de lanzamiento), los hallazgos abiertos y la fecha de medición. Crea la carpeta `docs/references/lighthouse/` si no existe. Conserva siempre las leyendas de columnas de la plantilla (qué es y qué valora cada una); si el archivo existente no las tiene, añádelas.
 
 11. **Aviso por Telegram (último paso).** Sigue el skill `telegram-send` precargado (Bash solo para eso), con app, nº de rutas auditadas, peor score, peor LCP, hallazgos por severidad y checks "no verificado". Sin secretos ni datos de usuarios (regla 8). Indica su resultado ("Telegram: enviado" / "no enviado — <error>") en la salida final.
 
@@ -68,16 +68,16 @@ Resumen en 5-8 líneas:
 - Hallazgos por severidad con evidencia
 - Checks no verificados (servidor apagado, repeticiones por varianza)
 - Correcciones propuestas (sin aplicar) y `/spec` sugerida
-- Fila(s) actualizada(s) en `references/lighthouse/lighthouse-audit.md`
+- Fila(s) actualizada(s) en `docs/references/lighthouse/lighthouse-audit.md`
 
 ---
 
-## Plantilla para crear `references/lighthouse/lighthouse-audit.md` desde cero
+## Plantilla para crear `docs/references/lighthouse/lighthouse-audit.md` desde cero
 
 ```markdown
 # Auditorías Lighthouse — Estado
 
-> Mantenido por el agente `lighthouse-auditor`. Solo lectura sobre el código. Informes completos en `.lighthouse-reports/` (ignorado por git). Referencias: `specs/25-angular-resto-de-pantallas.md` (deuda a11y aceptada).
+> Mantenido por el agente `lighthouse-auditor`. Solo lectura sobre el código. Informes completos en `.lighthouse-reports/` (ignorado por git). Referencias: `docs/specs/25-angular-resto-de-pantallas.md` (deuda a11y aceptada).
 
 ## Estado por ruta
 

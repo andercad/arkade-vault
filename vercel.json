@@ -2,10 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist/arcade-vault-angular/browser",
+  "outputDirectory": "dist/arcade-vault/browser",
   "rewrites": [{ "source": "/(.*)", "destination": "/api" }],
   "functions": {
-    "api/index.mjs": { "includeFiles": "dist/arcade-vault-angular/server/**" }
+    "api/index.mjs": { "includeFiles": "dist/arcade-vault/server/**" }
   },
   "headers": [
     {

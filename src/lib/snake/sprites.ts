@@ -8,7 +8,7 @@ export interface Frame {
   sh: number;
 }
 
-// Portado de references/source-assets/snake-assets/sprites.js:23-44.
+// Portado de docs/references/source-assets/snake-assets/sprites.js:23-44.
 // Fila de pixel art de fruits.png (y = 136, alto 160).
 function fruit(sx: number, sw: number): Frame {
   return { sx, sy: 136, sw, sh: 160 };

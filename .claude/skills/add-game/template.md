@@ -16,7 +16,7 @@ Sustituye `<slug>`, `<Juego>` y los datos entre `<>` por los del juego.
 
 ## Por qué existe esta spec
 
-<Origen: references/started-games/<carpeta> (inventario: globales, listeners, DOM ids, overlays, localStorage con `archivo:línea`) o juego nuevo. Qué no puede pegarse tal cual en Angular.>
+<Origen: docs/references/started-games/<carpeta> (inventario: globales, listeners, DOM ids, overlays, localStorage con `archivo:línea`) o juego nuevo. Qué no puede pegarse tal cual en Angular.>
 
 ## Alcance
 
@@ -44,7 +44,7 @@ export function create<Juego>Game(canvas: HTMLCanvasElement, callbacks: ...): ..
 ```
 
 ```sql
--- supabase/migrations/NNNN_seed_<slug>.sql
+-- docs/supabase/migrations/NNNN_seed_<slug>.sql
 insert into public.games (id, title, short, long, cat, cover, color, sort_order)
 -- <color> = CATEGORY_COLOR[<CAT>] (SPEC 15), no se elige
 values ('<slug>', '<TÍTULO>', '<short>', '<long>', '<CAT>', 'cover-<slug>', '<color>', <n>);
@@ -99,7 +99,7 @@ Cada paso lleva dos listas: **Acciones** y **Verificaciones** (observables: coma
      - Con emulación táctil aparece el mando.
 7. **Migración seed.**
    - **Acciones:**
-     - Crear `supabase/migrations/NNNN_seed_<slug>.sql` con el `color` de `CATEGORY_COLOR[<CAT>]` (mapa de `checklist.md`).
+     - Crear `docs/supabase/migrations/NNNN_seed_<slug>.sql` con el `color` de `CATEGORY_COLOR[<CAT>]` (mapa de `checklist.md`).
      - Aplicarla con `apply_migration`.
      - Regenerar `database.types.ts` si hace falta.
    - **Verificaciones:**

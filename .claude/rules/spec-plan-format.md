@@ -1,6 +1,6 @@
 ---
 paths:
-  - specs/**
+  - docs/specs/**
 ---
 
 # Formato del plan de implementación en specs

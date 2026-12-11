@@ -15,7 +15,7 @@ https://github.com/Klerith/fernando-skills
 npx skills@latest add Klerith/fernando-skills
 ```
 
-Skill propia del proyecto: `/add-game` (`.claude/skills/add-game/`). Genera la spec para añadir un juego real con leaderboard (desde `references/started-games/` o nuevo), siguiendo SPEC 05 y 06; se implementa con `/spec-impl`. Admite `cat` ARCADE/PUZZLE/SHOOTER/VERSUS/RACING/FIGHTING/PLATFORMER/MAZE/RHYTHM/SPORTS/STRATEGY; el `color` no se elige: se deriva de la categoría con `CATEGORY_COLOR` (SPEC 15: ARCADE green, PUZZLE cyan, SHOOTER magenta, VERSUS yellow, RACING orange, PLATFORMER violet, FIGHTING red, MAZE blue, SPORTS lime, RHYTHM pink, STRATEGY silver), sin paso de ampliación de CHECK/`lib/games.ts`/CSS (BD, tipos y CSS ya admiten las 11). Con `disable-model-invocation` (no se invoca ni se precarga; `game-jam` lee sus archivos con Read); su "Modo game-jam" (no interactivo) lo aplica `game-jam` o se activa con `args` que empiezan por `game-jam:`.
+Skill propia del proyecto: `/add-game` (`.claude/skills/add-game/`). Genera la spec para añadir un juego real con leaderboard (desde `docs/references/started-games/` o nuevo), siguiendo SPEC 05 y 06; se implementa con `/spec-impl`. Admite `cat` ARCADE/PUZZLE/SHOOTER/VERSUS/RACING/FIGHTING/PLATFORMER/MAZE/RHYTHM/SPORTS/STRATEGY; el `color` no se elige: se deriva de la categoría con `CATEGORY_COLOR` (SPEC 15: ARCADE green, PUZZLE cyan, SHOOTER magenta, VERSUS yellow, RACING orange, PLATFORMER violet, FIGHTING red, MAZE blue, SPORTS lime, RHYTHM pink, STRATEGY silver), sin paso de ampliación de CHECK/`lib/games.ts`/CSS (BD, tipos y CSS ya admiten las 11). Con `disable-model-invocation` (no se invoca ni se precarga; `game-jam` lee sus archivos con Read); su "Modo game-jam" (no interactivo) lo aplica `game-jam` o se activa con `args` que empiezan por `game-jam:`.
 
 Skill propia `/spec-impl-game` (`.claude/skills/spec-impl-game/`): implementa la spec de un juego siguiendo `/spec-impl` y después lanza, uno tras otro, los subagentes `skin-designer`, `mobile-porter` y `game-performance-booster`.
 
@@ -27,7 +27,7 @@ Rutas: `/` home · `/juegos` biblioteca · `/juegos/[id]` detalle · `/juegos/[i
 
 Autenticación (SPEC 16): Supabase Auth con confirmación de email, perfil `profiles` (username único, editable en `/perfil`; avatar con la foto de la red social o iniciales) y `scores.user_id` (SPEC 18: `not null`; solo los jugadores con sesión guardan puntuación, el invitado juega pero no guarda; si se borra el usuario, sus puntuaciones se borran en cascada, migración `0013`). `proxy.ts` refresca la sesión y (SPEC 17) redirige `/perfil` a `/login` sin sesión (`PROTECTED_ROUTES`). Env nueva: `SUPABASE_SECRET_KEY` (solo servidor; en `.env.local`, nunca `NEXT_PUBLIC_`) y, desde SPEC 20, `NEXT_PUBLIC_SITE_URL` (origen público sin `/` final; fija el enlace del email de confirmación; obligatoria en producción, en dev `http://localhost:3000`). La IP del jugador para el rate limit se toma de `x-vercel-forwarded-for`/`x-real-ip`/última entrada de `x-forwarded-for`. En el panel de Supabase: "Confirm email" activado, proveedores Google/GitHub y Redirect URLs `http://localhost:3000/auth/callback` y `/auth/reset-password`.
 
-Lista detallada de juegos (desde la BD): `references/implemented-games.md`.
+Lista detallada de juegos (desde la BD): `docs/references/implemented-games.md`.
 
 ## App Angular (SPEC 24-29)
 
@@ -45,12 +45,12 @@ Endpoints del BFF (solo lectura, clave publicable, sin sesión): `GET /api/games
 cd angular
 npm start                      # dev en http://localhost:4200 (Next puede seguir en :3000)
 npm run build                  # build SSR
-PORT=4300 node dist/arcade-vault-angular/server/server.mjs   # servir el build
+PORT=4300 node dist/arcade-vault/server/server.mjs   # servir el build
 ng test --watch=false          # tests unitarios (Vitest)
 ng lint                        # angular-eslint + jsdoc + accesibilidad de plantillas
 ```
 
-Variables en `angular/.env` (ignorado por git): `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` (los mismos valores que `NEXT_PUBLIC_SUPABASE_*`). Para medir el perf de Angular: `PERF_URL=http://localhost:4300 npm run perf` desde la raíz, contra el build de producción (no `ng serve`). SPEC 28: producción = este proyecto Vercel contra Supabase prod, sin `noindex`; `https://arkade-vault-nextjs.vercel.app` redirige con 307 a Angular y Next sigue desplegable para rollback hasta la SPEC 29 (cambio, smoke manual y rollback en `references/deploy/prod-runbook.md`). SPEC 27 (staging retirado): staging público en Vercel (segundo proyecto, Root Directory `angular/`, Supabase dev, `X-Robots-Tag: noindex`); pasos en `references/deploy/staging-angular-runbook.md`; `PERF_URL=<staging> npm run perf` lo mide (`PERF_BYPASS` solo si un staging futuro tuviera protección).
+Variables en `angular/.env` (ignorado por git): `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` (los mismos valores que `NEXT_PUBLIC_SUPABASE_*`). Para medir el perf de Angular: `PERF_URL=http://localhost:4300 npm run perf` desde la raíz, contra el build de producción (no `ng serve`). SPEC 28: producción = este proyecto Vercel contra Supabase prod, sin `noindex`; `https://arkade-vault-nextjs.vercel.app` redirige con 307 a Angular y Next sigue desplegable para rollback hasta la SPEC 29 (cambio, smoke manual y rollback en `docs/references/deploy/prod-runbook.md`). SPEC 27 (staging retirado): staging público en Vercel (segundo proyecto, Root Directory `angular/`, Supabase dev, `X-Robots-Tag: noindex`); pasos en `docs/references/deploy/staging-angular-runbook.md`; `PERF_URL=<staging> npm run perf` lo mide (`PERF_BYPASS` solo si un staging futuro tuviera protección).
 
 ## Código compartido
 
@@ -59,17 +59,17 @@ Cachés de canvas `lib/canvas-cache.ts` (capa estática y sprites con glow, SPEC
 ## Tooling de Claude
 
 - Hook `PostToolUse` (plugin `angular`, `format-lint.mjs`): Prettier en cualquier archivo y ESLint `--fix` en `.js`/`.ts` tras cada Write/Edit, con el `eslint.config.js` de la raíz. Las plantillas `.html` se lintan con `npm run lint` (`ng lint`). El proyecto no define hooks propios.
-- Producción: Claude solo accede a dev por MCP; prod (Supabase + Vercel, `vercel.json`) se migra a mano con `references/deploy/prod-runbook.md` (script único `prod-setup.sql` en el SQL Editor de prod) y se verifica con `references/deploy/verify-prod.sql`.
+- Producción: Claude solo accede a dev por MCP; prod (Supabase + Vercel, `vercel.json`) se migra a mano con `docs/references/deploy/prod-runbook.md` (script único `prod-setup.sql` en el SQL Editor de prod) y se verifica con `docs/references/deploy/verify-prod.sql`.
 - MCP (`.mcp.json`): Supabase. Playwright MCP para validar UI (screenshots en `.playwright-screenshots/`).
 - `/telegram-send <mensaje>` (`.claude/skills/telegram-send/`): envía texto a Telegram (Bot API `sendMessage`). Requiere `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` en el bloque `env` de `.claude/settings.local.json` (ignorado por git); reiniciar Claude Code tras definirlas. En rutinas cloud (`/schedule`) ese archivo no existe: definirlas como variables del entorno cloud (claude.ai/code → Environments) y permitir red a `api.telegram.org`. Los subagentes `security-auditor`, `lighthouse-auditor`, `game-jam`, `game-planner` y `game-expander` avisan por Telegram al terminar con el skill precargado (`skills: [telegram-send]`); si falla, lo indican sin reintentar.
-- Subagente `game-planner` (`.claude/agents/game-planner.md`): planifica qué juego encaja, con memoria persistente en `.claude/agent-memory/game-planner/` y To-Do en `references/game-suggestions-todo.md`. Usar antes de `/add-game`.
-- Subagente `game-expander` (`.claude/agents/game-expander.md`): propone 2-3 ideas de expansión por cada juego ya implementado solicitado (sin ids, todos); nunca propone juegos nuevos ni ideas para juegos no implementados. To-Do persistente en `references/game-expansions-todo.md`; sugiere `/spec` para implementar una idea.
-- Subagente `game-jam` (`.claude/agents/game-jam.md`): dado un tema, diseña un juego original y escribe ≥2 specs (motor, plataforma, extra opcional) en `specs/game-jam/<game-id>/`, formato SPEC 07-09. Lee con Read `.claude/skills/add-game/` (`disable-model-invocation`, sin `skills:`) y genera con él el spec core en modo game-jam. Se implementan después con `/spec-impl`.
-- Subagente `skin-designer` (`.claude/agents/skin-designer.md`): aplica ≥3 skins (`classic` default, `retro`, `neon`, legibles en modo oscuro) solo al juego que se le indique, siguiendo el patrón de Tetris (SPEC 07). Estado por juego en `references/games-with-themes.md`.
-- Subagente `mobile-porter` (`.claude/agents/mobile-porter.md`): porta/revisa un juego para móvil siguiendo la SPEC 12 (`touchControls` en el registro, CSS móvil acotado, verificación táctil 390×844 con Playwright). Estado por juego en `references/games-mobile-status.md`.
-- Subagente `game-performance-booster` (`.claude/agents/game-performance-booster.md`): revisa/corrige el performance de un juego (id por parámetro) con el patrón de la SPEC 14 (capa estática y sprites con glow cacheados, ≥58 FPS con CPU ×6 medido con `npm run perf`). Estado por juego en `references/game-performance.md`.
-- Subagente `lighthouse-auditor` (`.claude/agents/lighthouse-auditor.md`): audita con Lighthouse (a11y, SEO, buenas prácticas) y traza de rendimiento (LCP, CLS, TTFB) vía Chrome DevTools MCP las pantallas de la app Angular, Next o ambas (paridad Next ↔ Angular), en mobile y desktop. Solo lectura: propone correcciones sin aplicarlas. Requiere el dev server activo. Estado en `references/lighthouse/lighthouse-audit.md`.
-- Subagente `security-auditor` (`.claude/agents/security-auditor.md`): audita la seguridad de la BD Supabase (RLS, policies, funciones `SECURITY DEFINER`, advisors, logs de Auth) y de la app (secretos, headers, `proxy.ts`, validación de contraseña) según SPEC 16/17. Solo lectura: propone correcciones sin aplicarlas. Estado en `references/security/security-audit.md`. Regla de uso en `.claude/rules/security-auditor.md` (se carga al tocar migraciones, auth, `proxy.ts`, `next.config.ts`…).
+- Subagente `game-planner` (`.claude/agents/game-planner.md`): planifica qué juego encaja, con memoria persistente en `.claude/agent-memory/game-planner/` y To-Do en `docs/references/game-suggestions-todo.md`. Usar antes de `/add-game`.
+- Subagente `game-expander` (`.claude/agents/game-expander.md`): propone 2-3 ideas de expansión por cada juego ya implementado solicitado (sin ids, todos); nunca propone juegos nuevos ni ideas para juegos no implementados. To-Do persistente en `docs/references/game-expansions-todo.md`; sugiere `/spec` para implementar una idea.
+- Subagente `game-jam` (`.claude/agents/game-jam.md`): dado un tema, diseña un juego original y escribe ≥2 specs (motor, plataforma, extra opcional) en `docs/specs/game-jam/<game-id>/`, formato SPEC 07-09. Lee con Read `.claude/skills/add-game/` (`disable-model-invocation`, sin `skills:`) y genera con él el spec core en modo game-jam. Se implementan después con `/spec-impl`.
+- Subagente `skin-designer` (`.claude/agents/skin-designer.md`): aplica ≥3 skins (`classic` default, `retro`, `neon`, legibles en modo oscuro) solo al juego que se le indique, siguiendo el patrón de Tetris (SPEC 07). Estado por juego en `docs/references/games-with-themes.md`.
+- Subagente `mobile-porter` (`.claude/agents/mobile-porter.md`): porta/revisa un juego para móvil siguiendo la SPEC 12 (`touchControls` en el registro, CSS móvil acotado, verificación táctil 390×844 con Playwright). Estado por juego en `docs/references/games-mobile-status.md`.
+- Subagente `game-performance-booster` (`.claude/agents/game-performance-booster.md`): revisa/corrige el performance de un juego (id por parámetro) con el patrón de la SPEC 14 (capa estática y sprites con glow cacheados, ≥58 FPS con CPU ×6 medido con `npm run perf`). Estado por juego en `docs/references/game-performance.md`.
+- Subagente `lighthouse-auditor` (`.claude/agents/lighthouse-auditor.md`): audita con Lighthouse (a11y, SEO, buenas prácticas) y traza de rendimiento (LCP, CLS, TTFB) vía Chrome DevTools MCP las pantallas de la app Angular, Next o ambas (paridad Next ↔ Angular), en mobile y desktop. Solo lectura: propone correcciones sin aplicarlas. Requiere el dev server activo. Estado en `docs/references/lighthouse/lighthouse-audit.md`.
+- Subagente `security-auditor` (`.claude/agents/security-auditor.md`): audita la seguridad de la BD Supabase (RLS, policies, funciones `SECURITY DEFINER`, advisors, logs de Auth) y de la app (secretos, headers, `proxy.ts`, validación de contraseña) según SPEC 16/17. Solo lectura: propone correcciones sin aplicarlas. Estado en `docs/references/security/security-audit.md`. Regla de uso en `.claude/rules/security-auditor.md` (se carga al tocar migraciones, auth, `proxy.ts`, `next.config.ts`…).
 
 - Context7 (`ctx7`): al generar código con librerías/frameworks/SDK externos, consultar antes la doc actual (`npx ctx7@latest library <nombre> "<consulta>"` → `docs <libraryId> "<consulta>"`). Solo cuando haga falta; no para lógica propia.
 
@@ -92,9 +92,9 @@ Para abrir el dev server desde un móvil en la misma red, escucha en todas las i
 npx ng serve --host 0.0.0.0 --allowed-hosts 192.168.1.50
 ```
 
-Luego abre `http://192.168.1.50:4200` en el móvil. Para servir el build (`PORT=4300 node dist/arcade-vault-angular/server/server.mjs`) desde otro host, añádelo también a `security.allowedHosts` de `angular.json` y recompila.
+Luego abre `http://192.168.1.50:4200` en el móvil. Para servir el build (`PORT=4300 node dist/arcade-vault/server/server.mjs`) desde otro host, añádelo también a `security.allowedHosts` de `angular.json` y recompila.
 
-## Specs (`specs/`)
+## Specs (`docs/specs/`)
 
 | Spec                                           | Contenido                                                                                                                                |
 | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -125,14 +125,14 @@ Luego abre `http://192.168.1.50:4200` en el móvil. Para servir el build (`PORT=
 | `25-angular-resto-de-pantallas.md`             | Angular: home, biblioteca, detalle, salón de la fama, about y login (solo UI), nav completo y BFF con 5 endpoints                        |
 | `26-angular-auth-guardado-y-contacto.md`       | Angular: sesión en el BFF (cookies httpOnly), login/registro/OAuth/recuperación, guardado de puntuación, `/perfil` y contacto con Resend |
 | `27-angular-staging-vercel.md`                 | Angular en Vercel como staging público (`noindex`, Supabase dev): `angular/vercel.json`, runbook, `PERF_BYPASS` y auditorías contra la URL |
-| `28-angular-cambio-produccion.md`              | Angular pasa a producción (Supabase prod, sin `noindex`), la URL de Next redirige (307) y rollback documentado en `references/deploy/prod-runbook.md` |
+| `28-angular-cambio-produccion.md`              | Angular pasa a producción (Supabase prod, sin `noindex`), la URL de Next redirige (307) y rollback documentado en `docs/references/deploy/prod-runbook.md` |
 | `game-jam/frogger/01-frogger-core.md`          | Frogger: motor TS en `lib/frogger/` (carretera, río, casas, vidas, tiempo)                                                               |
 | `game-jam/frogger/02-frogger-platform.md`      | Frogger en la plataforma: registro, migración `0008`, portada, pausa (botón + `P`/`Esc`) y guardado                                      |
 | `game-jam/frogger/03-frogger-hazards-audio.md` | Frogger: peligros extra y audio (pendiente de implementar)                                                                               |
 
 ### Buenas prácticas
 
-- Una spec por cambio, numerada `NN-nombre.md`, en `specs/`.
+- Una spec por cambio, numerada `NN-nombre.md`, en `docs/specs/`.
 - Cabecera fija: **Estado**, **Depende de**, **Fecha**, **Objetivo**.
 - Secciones: Por qué existe, Alcance (dentro / fuera), Plan de implementación, Criterios de aceptación, Decisiones, Riesgos.
 - Cada paso del plan: título en negrita + lista `Acciones` + lista `Verificaciones` (≥1 item cada una, verificaciones observables). Formato en `.claude/rules/spec-plan-format.md` (la skill `/spec` externa no se modifica).

@@ -1,6 +1,6 @@
 # Auditorías Lighthouse — Estado
 
-> Mantenido por el agente `lighthouse-auditor`. Solo lectura sobre el código. Informes completos en `.lighthouse-reports/` (ignorado por git). Referencias: `specs/25-angular-resto-de-pantallas.md` (deuda a11y aceptada).
+> Mantenido por el agente `lighthouse-auditor`. Solo lectura sobre el código. Informes completos en `.lighthouse-reports/` (ignorado por git). Referencias: `docs/specs/25-angular-resto-de-pantallas.md` (deuda a11y aceptada).
 
 ## Estado por ruta
 

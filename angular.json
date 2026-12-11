@@ -8,7 +8,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "arcade-vault-angular": {
+    "arcade-vault": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -64,10 +64,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "arcade-vault-angular:build:production"
+              "buildTarget": "arcade-vault:build:production"
             },
             "development": {
-              "buildTarget": "arcade-vault-angular:build:development"
+              "buildTarget": "arcade-vault:build:development"
             }
           },
           "defaultConfiguration": "development"

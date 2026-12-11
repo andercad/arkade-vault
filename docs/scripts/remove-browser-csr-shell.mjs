@@ -5,7 +5,7 @@ import { rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const shell = fileURLToPath(
-  new URL('../dist/arcade-vault-angular/browser/index.csr.html', import.meta.url),
+  new URL('../../dist/arcade-vault/browser/index.csr.html', import.meta.url),
 );
 
 rmSync(shell, { force: true });

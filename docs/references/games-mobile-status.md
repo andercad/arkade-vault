@@ -1,6 +1,6 @@
 # Móvil por juego — Estado
 
-> Mantenido por el agente `mobile-porter`. Un juego por corrida. Referencia: `specs/12-controles-tactiles.md`.
+> Mantenido por el agente `mobile-porter`. Un juego por corrida. Referencia: `docs/specs/12-controles-tactiles.md`.
 
 ## Estado por juego
 

@@ -1,17 +1,17 @@
 {
-  "name": "arcade-vault-angular",
+  "name": "arcade-vault",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
-    "postbuild": "node scripts/remove-browser-csr-shell.mjs",
+    "postbuild": "node docs/scripts/remove-browser-csr-shell.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:arcade-vault-angular": "node dist/arcade-vault-angular/server/server.mjs",
+    "serve:ssr:arcade-vault": "node dist/arcade-vault/server/server.mjs",
     "lint": "ng lint",
-    "perf": "node scripts/perf.mjs",
-    "check:secret-client": "node scripts/check-secret-client.mjs"
+    "perf": "node docs/scripts/perf.mjs",
+    "check:secret-client": "node docs/scripts/check-secret-client.mjs"
   },
   "private": true,
   "packageManager": "npm@11.20.0",

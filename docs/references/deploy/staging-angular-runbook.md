@@ -4,7 +4,7 @@
 
 Claude **no** tiene acceso a Vercel. Todo lo haces tú en los paneles. Staging usa Supabase **dev** y convive con Next, que sigue en producción (su proyecto de Vercel no se toca).
 
-Placeholders: `<STAGING_URL>` (origen público de staging, p. ej. `https://arcade-vault-angular.vercel.app`, sin `/` final), `<STAGING_HOST>` (la misma URL sin `https://`), `<SPEC_BRANCH>` (`spec-27-angular-staging-vercel`).
+Placeholders: `<STAGING_URL>` (origen público de staging, p. ej. `https://arcade-vault.vercel.app`, sin `/` final), `<STAGING_HOST>` (la misma URL sin `https://`), `<SPEC_BRANCH>` (`spec-27-angular-staging-vercel`).
 
 > Nunca pegues claves ni tokens en el repo, en este archivo ni en el chat con Claude. Los valores reales viven solo en el panel de Vercel y en tu entorno local.
 
@@ -14,7 +14,7 @@ Vercel → Add New → Project → importar el **mismo repositorio** que Next.
 
 | Ajuste                                                | Valor                                                            |
 | ----------------------------------------------------- | ---------------------------------------------------------------- |
-| Project Name                                          | `arcade-vault-angular`                                           |
+| Project Name                                          | `arcade-vault`                                           |
 | Framework Preset                                      | **Other** (la detección de Angular SSR no crea la función; ver abajo) |
 | Root Directory                                        | `angular`                                                        |
 | Include source files outside of the Root Directory    | **Activado** (el build usa `../lib` y `../public`)               |
@@ -22,7 +22,7 @@ Vercel → Add New → Project → importar el **mismo repositorio** que Next.
 | Build Command                                         | `npm run build` (ejecuta `prebuild`, que copia `../public`)      |
 | Install Command / Output Directory                    | sin override en el panel (los fija `angular/vercel.json`)        |
 
-**Por qué "Other":** con el preset Angular, Vercel publicó `dist/arcade-vault-angular` entero como estáticos, sin función, y `/` daba 404 `NOT_FOUND`. Ahora `angular/vercel.json` fija `outputDirectory` (`dist/arcade-vault-angular/browser`, CDN), un `rewrite` de todo a `/api` y la función `angular/api/index.mjs`, que reexporta `reqHandler` de `server.mjs`. Si ya creaste el proyecto con preset Angular: Settings → Build & Deployment → Framework Preset → Other, Save y Redeploy.
+**Por qué "Other":** con el preset Angular, Vercel publicó `dist/arcade-vault` entero como estáticos, sin función, y `/` daba 404 `NOT_FOUND`. Ahora `angular/vercel.json` fija `outputDirectory` (`dist/arcade-vault/browser`, CDN), un `rewrite` de todo a `/api` y la función `angular/api/index.mjs`, que reexporta `reqHandler` de `server.mjs`. Si ya creaste el proyecto con preset Angular: Settings → Build & Deployment → Framework Preset → Other, Save y Redeploy.
 
 `angular/vercel.json` ya aporta el `installCommand` (`npm ci --prefix .. && npm ci`: instala también las dependencias de la raíz, porque `../app/globals.css` y `../lib/*` importan `tailwindcss` y `@supabase/ssr` y se resuelven desde la raíz), el `ignoreCommand` y las cabeceras de seguridad para los estáticos. El `ignoreCommand` solo construye despliegues con `VERCEL_ENV=production`, es decir, los de la _Production Branch_; no hay previews por rama.
 
@@ -59,7 +59,7 @@ Staging es **público**: el plan gratuito de Vercel no ofrece _Protection Bypass
 - Settings → Deployment Protection: Vercel Authentication puede quedar activa en _Standard Protection_; no protege el dominio de producción del proyecto (`<proyecto>.vercel.app`), que responde 200 sin login (comprobado con `curl`). Solo protege las URLs por despliegue/rama.
 - `angular/vercel.json` añade `X-Robots-Tag: noindex, nofollow` para que no se indexe.
 - Riesgo aceptado: nadie usa la web y los datos son de Supabase dev. Queda el gasto de cuota de Resend por el formulario de contacto; si hay abuso, cambia `RESEND_API_KEY` o desactiva el contacto.
-- Si en el futuro hay un plan con bypass: `PERF_BYPASS` en tu entorno local (nunca en el repo); `scripts/perf.mjs` envía `x-vercel-protection-bypass` y `x-vercel-set-bypass-cookie` si existe.
+- Si en el futuro hay un plan con bypass: `PERF_BYPASS` en tu entorno local (nunca en el repo); `docs/scripts/perf.mjs` envía `x-vercel-protection-bypass` y `x-vercel-set-bypass-cookie` si existe.
 
 ## 5. Supabase dev
 

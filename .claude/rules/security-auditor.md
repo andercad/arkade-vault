@@ -1,6 +1,6 @@
 ---
 paths:
-  - supabase/migrations/**
+  - docs/supabase/migrations/**
   - src/server/**
   - src/server.ts
   - src/lib/supabase/**

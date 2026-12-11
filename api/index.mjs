@@ -4,4 +4,4 @@
  * (`src/server.ts` → `reqHandler`, un `(req, res)` de Node). La detección automática del
  * preset de Angular no enlaza el servidor con este build, de ahí el wrapper.
  */
-export { reqHandler as default } from '../dist/arcade-vault-angular/server/server.mjs';
+export { reqHandler as default } from '../dist/arcade-vault/server/server.mjs';
