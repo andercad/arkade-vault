@@ -1,6 +1,6 @@
 # SPEC 29 — Angular: retirada de Next y Angular a la raíz
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 >
 > **Depende de:** SPEC 24 (cimientos y reproductor Angular), SPEC 25 (resto de pantallas), SPEC 26 (auth, guardado y contacto), SPEC 27 (staging en Vercel), SPEC 28 (cambio de producción con rollback)
 > **Fecha:** 2026-12-09
@@ -187,19 +187,19 @@ Un commit por paso (`29-angular-retirada-de-next: Paso N`).
 
 ## Criterios de aceptación
 
-- [ ] La SPEC 28 estaba `Implementada` y el usuario confirmó la renuncia al rollback antes del Paso 2.
-- [ ] No existen `angular/`, `app/`, `components/`, `proxy.ts`, `next.config.ts` ni dependencias de Next o React; hay un solo `package.json`.
-- [ ] `ng build && ng test --watch=false && ng lint` OK desde la raíz (`verify`), con cobertura ≥80 % y `src/lib/**` excluido.
-- [ ] Los motores están en `src/lib/` con el historial conservado (`git log --follow`) y sin duplicados.
-- [ ] Un `Write` de `.ts`/`.html` dispara un único hook (el del plugin).
-- [ ] `npm run perf` sale con código 0 y `npm run check:secret-client` pasa.
-- [ ] `https://arkade-vault-nextjs.vercel.app/<ruta>?<query>` responde 308 a la misma ruta y query en Angular, y su proyecto Vercel ya no construye.
-- [ ] El proyecto Vercel de Angular despliega desde `master` con _Root Directory_ `.`; 6 pantallas, 5 juegos, login y guardado funcionan en prod.
-- [ ] Supabase prod solo tiene las Redirect URLs de Angular.
-- [ ] Agentes, skills y reglas sin rutas de Next; `security-auditor` cubre Angular + BFF.
-- [ ] Specs 01-21 y `game-jam/frogger` marcadas como históricas.
-- [ ] `CLAUDE.md`, `README.md`, `implemented-games.md` y `prod-runbook.md` actualizados, sin Next ni Netlify.
-- [ ] Claude no escribió en prod (solo lectura).
+- [x] La SPEC 28 estaba `Implementada` y el usuario confirmó la renuncia al rollback antes del Paso 2.
+- [x] No existen `angular/`, `app/`, `components/`, `proxy.ts`, `next.config.ts` ni dependencias de Next o React; hay un solo `package.json`.
+- [x] `ng build && ng test --watch=false && ng lint` OK desde la raíz (`verify`), con cobertura ≥80 % y `src/lib/**` excluido.
+- [x] Los motores están en `src/lib/` con el historial conservado (`git log --follow`) y sin duplicados.
+- [x] Un `Write` de `.ts`/`.html` dispara un único hook (el del plugin).
+- [x] `npm run perf` sale con código 0 y `npm run check:secret-client` pasa.
+- [x] `https://arkade-vault-nextjs.vercel.app/<ruta>?<query>` responde 308 a la misma ruta y query en Angular, y su proyecto Vercel ya no construye.
+- [x] El proyecto Vercel de Angular despliega desde `master` con _Root Directory_ `.`; 6 pantallas, 5 juegos, login y guardado funcionan en prod.
+- [x] Supabase prod solo tiene las Redirect URLs de Angular.
+- [x] Agentes, skills y reglas sin rutas de Next; `security-auditor` cubre Angular + BFF.
+- [x] Specs 01-21 y `game-jam/frogger` marcadas como históricas.
+- [x] `CLAUDE.md`, `README.md`, `implemented-games.md` y `prod-runbook.md` actualizados, sin Next ni Netlify.
+- [x] Claude no escribió en prod (solo lectura).
 
 ---
 
