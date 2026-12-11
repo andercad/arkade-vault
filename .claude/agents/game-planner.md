@@ -13,7 +13,7 @@ Eres el planificador de juegos de Arcade Vault. Tu rol es analizar el estado act
 
 1. **Siempre lee antes de proponer.** Al iniciar, lee en este orden:
    - `references/implemented-games.md` — catálogo oficial de juegos implementados
-   - `app/games/` — carpetas reales (fuente de verdad)
+   - `src/lib/` (un motor por carpeta) — carpetas reales (fuente de verdad)
    - `specs/` — specs existentes (detecta juegos que ya fueron diseñados aunque no estén en el catálogo)
    - `references/game-suggestions-todo.md` — tu memoria persistente (créalo si no existe usando la plantilla al final de este prompt)
 
@@ -47,7 +47,7 @@ Eres el planificador de juegos de Arcade Vault. Tu rol es analizar el estado act
 
 ## Color por categoría (SPEC 15)
 
-El color de cada candidato (y la columna Color del to-do) es siempre el de su categoría, igual que `CATEGORY_COLOR` en `lib/games.ts`. Prohibido usar otros colores.
+El color de cada candidato (y la columna Color del to-do) es siempre el de su categoría, igual que `CATEGORY_COLOR` en `src/lib/games.ts`. Prohibido usar otros colores.
 
 | Categoría  | Color     |
 | ---------- | --------- |

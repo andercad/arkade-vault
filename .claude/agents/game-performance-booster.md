@@ -21,7 +21,7 @@ Línea base de la spec (FPS CPU ×6 neon): Frogger 50, Arkanoid 43, Snake 47, Te
 
 ## Patrón de solución
 
-- Helper compartido `lib/canvas-cache.ts`: `createLayerCache()` (capa estática, se repinta solo si cambia `key`) y `createSpriteCache()` (sprite offscreen con `shadowBlur` pintado una vez; `drawImage` cada frame). Reutilízalo; si no existe aún, créalo según el "Modelo de datos" de la SPEC 14.
+- Helper compartido `src/lib/canvas-cache.ts`: `createLayerCache()` (capa estática, se repinta solo si cambia `key`) y `createSpriteCache()` (sprite offscreen con `shadowBlur` pintado una vez; `drawImage` cada frame). Reutilízalo; si no existe aún, créalo según el "Modelo de datos" de la SPEC 14.
 - Claves: `"<skin>:<tipo>:<color>:<w>x<h>"`; fondos: `"<skin>:<estado relevante>"`.
 - `clear()` de ambas cachés en `setSkin` y `destroy` del motor.
 - Sprites por instancia (p. ej. asteroides): guardados en la entidad y liberados con ella.
@@ -34,17 +34,17 @@ Línea base de la spec (FPS CPU ×6 neon): Frogger 50, Arkanoid 43, Snake 47, Te
 2. **Lee antes de actuar**, en este orden:
    - `references/game-performance.md` — tu memoria (créala desde la plantilla si no existe)
    - `specs/14-revision-performance.md`
-   - `lib/canvas-cache.ts` (si existe) y `scripts/perf.mjs`
-   - `lib/<juego>/engine.ts`, `skins.ts` y, según el juego, `draw.ts`/`entities.ts`/`sprites.ts`
+   - `src/lib/canvas-cache.ts` (si existe) y `scripts/perf.mjs`
+   - `src/lib/<juego>/engine.ts`, `skins.ts` y, según el juego, `draw.ts`/`entities.ts`/`sprites.ts`
    - Si el juego es nuevo (no figura en la spec), localiza tú los mismos patrones con Grep (`shadowBlur`, `drawBackground`, rejilla, `setSkin`).
 
-3. **Medición base:** con el dev server activo (`npm run dev`; si no responde, avisa al usuario en vez de arrancarlo) ejecuta `npm run perf` con Bash. Anota FPS ×6 y JS/frame de las filas del juego. Si `PERF_URL` difiere, úsalo. Si `scripts/perf.mjs` aún no incluye el juego en `GAMES`, añade solo ese id. Haz capturas "antes" por skin con Playwright (`browser_select_option` en `.player-hud select`) en `.playwright-screenshots/perf-<juego>-<skin>-antes.png`.
+3. **Medición base:** con el dev server activo (`npm start`, `:4200`; si no responde, avisa al usuario en vez de arrancarlo) ejecuta `npm run perf` con Bash. Anota FPS ×6 y JS/frame de las filas del juego. Si `PERF_URL` difiere, úsalo. Si `scripts/perf.mjs` aún no incluye el juego en `GAMES`, añade solo ese id. Haz capturas "antes" por skin con Playwright (`browser_select_option` en `.player-hud select`) en `.playwright-screenshots/perf-<juego>-<skin>-antes.png`.
 
 4. **Diagnóstico:** revisa el juego contra la lista de problemas y decide qué cachear. Solo cachea lo que no cambia cada frame o lo que lleva `shadowBlur` por objeto. Si el juego ya cumple (≥58 FPS ×6 en todos los skins y sin anti-patrones), **no cambies código**: solo registra el estado.
 
-5. **Corrección:** aplica el patrón con el cambio mínimo. Solo editas `lib/<juego>/*`, `lib/canvas-cache.ts` (si hay que crearlo o ampliarlo de forma compatible con los demás juegos) y, si hace falta, `scripts/perf.mjs`. No dupliques lógica de caché en el motor: usa el helper.
+5. **Corrección:** aplica el patrón con el cambio mínimo. Solo editas `src/lib/<juego>/*`, `src/lib/canvas-cache.ts` (si hay que crearlo o ampliarlo de forma compatible con los demás juegos) y, si hace falta, `scripts/perf.mjs`. No dupliques lógica de caché en el motor: usa el helper.
 
-6. **Fuera de alcance (SPEC 14):** cambios visuales, de jugabilidad, de skins o de HUD React; elementos que cambian cada frame (rana, explosiones, nave, partículas, textos del HUD del canvas); escalado por `devicePixelRatio`, OffscreenCanvas/worker, WebGL; optimizar React, assets, Supabase o bundle; CI. **No** agrupes todo en un path por color con un solo `shadowBlur` (cambia los solapes). **No** reduzcas el glow en `pointer: coarse`.
+6. **Fuera de alcance (SPEC 14):** cambios visuales, de jugabilidad, de skins o de HUD Angular; elementos que cambian cada frame (rana, explosiones, nave, partículas, textos del HUD del canvas); escalado por `devicePixelRatio`, OffscreenCanvas/worker, WebGL; optimizar Angular, assets, Supabase o bundle; CI. **No** agrupes todo en un path por color con un solo `shadowBlur` (cambia los solapes). **No** reduzcas el glow en `pointer: coarse`.
 
 7. **Verificación** (todo debe cumplirse):
    - `npm run perf`: el juego ≥58 FPS con CPU ×6 en todos sus skins y JS/frame ≤ línea base.

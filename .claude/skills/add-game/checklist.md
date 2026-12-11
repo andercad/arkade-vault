@@ -2,7 +2,7 @@
 
 Reglas que toda spec generada por `/add-game` debe respetar. Si el código actual contradice algo, manda el código.
 
-## Motor (`lib/<slug>/`)
+## Motor (`src/lib/<slug>/`)
 
 - TypeScript, sin globales ni dependencias. API `create<Juego>Game(canvas, callbacks)` → `{ start, pause, resume, restart, end, destroy }`.
 - Estructura: `constants.ts`, `utils.ts`, `types.ts`, `entities.ts` (si aplica), `engine.ts`.
@@ -24,28 +24,28 @@ Reglas que toda spec generada por `/add-game` debe respetar. Si el código actua
 
 ## Componente y reproductor
 
-- `Math.random`, `localStorage` y el motor solo dentro de `useEffect`; React renderiza solo el `<canvas>` vacío (sin hydration warnings).
-- Patrón de `components/game-canvas.tsx` (ya genérico, no se crea componente por juego): `ref` + `useImperativeHandle` con `pause/resume/restart/end/setOption`, callbacks vía ref para no recrear el motor, `destroy()` en el cleanup.
+- `Math.random`, `localStorage` y el motor solo en el navegador (`afterNextRender`); la plantilla renderiza solo el `<canvas>` vacío (sin errores de hidratación SSR).
+- Patrón de `src/app/play/components/game-canvas/game-canvas.ts` (ya genérico, no se crea componente por juego): métodos públicos del componente (`viewChild`) con `pause/resume/restart/end/setOption`, callbacks sin recrear el motor, `destroy()` en `DestroyRef`.
 - El contenedor (`GamePlayer`) controla pausa y fin: botones PAUSA/REANUDAR, FIN, SALIR, overlay "EN PAUSA" (con pista de teclas), modal "FIN DEL JUEGO" con puntuación real, "JUGAR DE NUEVO" → `restart()`.
 - Etiqueta del botón y overlay derivados de `snapshot.status` (reflejan también la pausa por teclado).
-- `GamePlayer` no se ramifica por `game.id`: el juego se registra en el registro genérico (`lib/game-registry.ts`); si no existe, la spec lo extrae primero sin cambiar el comportamiento de Asteroids.
+- `GamePlayer` no se ramifica por `game.id`: el juego se registra en el registro genérico (`src/lib/game-registry.ts`); si no existe, la spec lo extrae primero sin cambiar el comportamiento de Asteroids.
 - Canvas lógico fijo, escalado por CSS al 100 % del ancho con `aspect-ratio` y `max-width`; sin escalado por `devicePixelRatio` salvo decisión explícita.
-- Mando táctil: `touchControls` en `GAME_REGISTRY` (`dpad` con las direcciones que usa el juego y `actions` de 0 a 2 botones; `components/touch-controls.tsx` los pinta solo con `@media (pointer: coarse)` y emite `KeyboardEvent` sintéticos en `window`). Sin él, el juego no es jugable en móvil.
+- Mando táctil: `touchControls` en `GAME_REGISTRY` (`dpad` con las direcciones que usa el juego y `actions` de 0 a 2 botones; `src/app/play/components/touch-controls/touch-controls.ts` los pinta solo con `@media (pointer: coarse)` y emite `KeyboardEvent` sintéticos en `window`). Sin él, el juego no es jugable en móvil.
 - Los motores **no deben filtrar `e.isTrusted`**: las teclas del mando son sintéticas. Leer `e.code`, no `e.key`.
 
 ## Datos y leaderboard
 
 - El juego entra al catálogo **solo por migración**: `supabase/migrations/NNNN_seed_<slug>.sql` con `insert into public.games` (`id` = slug, `cat` y `color` = el par del mapa "Color por categoría" (`games_cat_color_check`), `cover` = `cover-<slug>`, `sort_order` = siguiente libre). Aplicar con `apply_migration`; comprobar con `list_migrations` y `get_advisors`.
 - Sin cambios de esquema en `games`/`scores`/`game_stats`; si hace falta otro, es otra spec.
-- Guardado con `submitScore({ gameId, name, score })` (`lib/scores.ts`); nombre vacío → `"INVITADO"`, máx. 10 caracteres, mayúsculas; fallo → "NO SE PUDO GUARDAR · REINTENTA".
+- Guardado con `POST /api/scores` (`ScoresService`) solo con sesión (el `player_name` lo pone el servidor desde `profiles`; el invitado juega pero no guarda); fallo → "NO SE PUDO GUARDAR · REINTENTA".
 - Puntuación entera entre 0 y 1.000.000 (CHECK de BD); si el juego puede superar ese rango, decidirlo en la spec.
 - Biblioteca, home, ficha, Salón y actividad leen de BD (`getGames`, `getGame`, `getTopScores`…) y no necesitan código nuevo.
-- Portada `.cover-<slug>` en `app/globals.css`, distinguible de las existentes; aplicar `/frontend-design`.
+- Portada `.cover-<slug>` en `src/globals.css`, distinguible de las existentes; aplicar `/frontend-design`.
 - Sin service role key ni secretos en el repo.
 
 ## Color por categoría (SPEC 15)
 
-El color no se elige: se deriva de `cat` con este mapa (fuente única en código: `CATEGORY_COLOR` de `lib/games.ts`; en BD lo impone `games_cat_color_check`). BD, tipos y CSS ya admiten las 11 categorías y colores, así que **no hay paso de ampliación de CHECK/tipos/CSS** por juego.
+El color no se elige: se deriva de `cat` con este mapa (fuente única en código: `CATEGORY_COLOR` de `src/lib/games.ts`; en BD lo impone `games_cat_color_check`). BD, tipos y CSS ya admiten las 11 categorías y colores, así que **no hay paso de ampliación de CHECK/tipos/CSS** por juego.
 
 | Categoría  | Color     |
 | ---------- | --------- |

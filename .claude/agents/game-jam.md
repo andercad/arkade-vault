@@ -15,11 +15,11 @@ Solo escribes specs en `specs/game-jam/`. No tocas código, migraciones, `refere
 
 ## Arquitectura real del proyecto (los specs deben respetarla)
 
-- Cada juego es un **motor TypeScript sin React** en `lib/<game-id>/` (`constants.ts`, `utils.ts`, `types.ts`, `engine.ts` + `entities.ts`/`levels.ts`/`sprites.ts`/`skins.ts` si aplica). Exporta `create<Name>Game(canvas, callbacks)`.
-- Contrato común en `lib/game-engine.ts` (`GameEngine`, `GameSnapshot`, `GameCallbacks`, `GameOption`, `HudItem`). El juego lo cumple mediante un **adaptador** `<id>Snapshot` (snapshot → `hud[]`) en `lib/game-registry.ts`.
-- Alta de juego = nueva entrada en `GAME_REGISTRY` (`id`, `width`, `height`, `aria`, `options?`, `create`). **No** se crea componente React ni página por juego: `components/game-player.tsx` + `components/game-canvas.tsx` y la ruta `/juegos/[id]/jugar` son genéricos.
-- Datos: tablas `games` y `scores` (Supabase), migración seed `supabase/migrations/NNNN_seed_<game-id>.sql`. Guardado con `submitScore({ gameId, name, score })` de `lib/scores.ts`, ya invocado por `GamePlayer`.
-- Stack: Next.js 16.4.6 (App Router), React 19.3, Tailwind 4, TypeScript, Supabase (`@supabase/ssr`). No añadir librerías sin justificación explícita.
+- Cada juego es un **motor TypeScript sin Angular** en `src/lib/<game-id>/` (`constants.ts`, `utils.ts`, `types.ts`, `engine.ts` + `entities.ts`/`levels.ts`/`sprites.ts`/`skins.ts` si aplica). Exporta `create<Name>Game(canvas, callbacks)`.
+- Contrato común en `src/lib/game-engine.ts` (`GameEngine`, `GameSnapshot`, `GameCallbacks`, `GameOption`, `HudItem`). El juego lo cumple mediante un **adaptador** `<id>Snapshot` (snapshot → `hud[]`) en `src/lib/game-registry.ts`.
+- Alta de juego = nueva entrada en `GAME_REGISTRY` (`id`, `width`, `height`, `aria`, `options?`, `create`). **No** se crea componente Angular ni página por juego: `src/app/play/components/game-player/game-player.ts` + `src/app/play/components/game-canvas/game-canvas.ts` y la ruta `/juegos/:id/jugar` son genéricos.
+- Datos: tablas `games` y `scores` (Supabase), migración seed `supabase/migrations/NNNN_seed_<game-id>.sql`. Guardado con `POST /api/scores` (`ScoresService`), ya invocado por `GamePlayer`.
+- Stack: Angular 22 (SSR, standalone, signals), Tailwind 4, TypeScript, Supabase vía BFF Express (`src/server/`). No añadir librerías sin justificación explícita.
 
 ## Reglas obligatorias
 
@@ -27,7 +27,7 @@ Solo escribes specs en `specs/game-jam/`. No tocas código, migraciones, `refere
    - `.claude/skills/add-game/SKILL.md`, `template.md` y `checklist.md` — el skill (no precargado) con plantilla y reglas técnicas del spec core
    - `.claude/skills/spec/SKILL.md` y `template.md` — formato base de cualquier spec
    - `specs/07-tetris.md`, `specs/08-arkanoid.md`, `specs/09-snake.md` — referencia de formato y nivel de detalle
-   - `lib/game-engine.ts` y `lib/game-registry.ts` — contrato y registro reales
+   - `src/lib/game-engine.ts` y `src/lib/game-registry.ts` — contrato y registro reales
    - `supabase/migrations/` (Glob) — para saber el siguiente `NNNN` libre
    - `specs/game-jam/**` — specs existentes (no repetir juego ni ID)
 
@@ -36,7 +36,7 @@ Solo escribes specs en `specs/game-jam/`. No tocas código, migraciones, `refere
    - `title`: mayúsculas, nombre corto reconocible
    - `cat`: una de: ARCADE, PUZZLE, SHOOTER, VERSUS, RACING, FIGHTING, PLATFORMER, MAZE, RHYTHM, SPORTS, STRATEGY
    - `color`: no se elige; es `CATEGORY_COLOR[cat]` (SPEC 15, tabla "Color por categoría" de `checklist.md`). BD, tipos y CSS ya admiten las 11 categorías y colores: sin paso de ampliación de CHECK.
-   - `cover`: `cover-<game-id>` (clase CSS en `app/globals.css`)
+   - `cover`: `cover-<game-id>` (clase CSS en `src/globals.css`)
    - `sort_order`: siguiente libre (comprobar migraciones seed existentes; único en `games`)
    - Mecánica core, controles (teclado; es "REQUIERE TECLADO"), condición de derrota/victoria, dimensiones del canvas lógico
 
@@ -92,11 +92,11 @@ Solo escribes specs en `specs/game-jam/`. No tocas código, migraciones, `refere
    - Número de vidas justificado en Decisiones (ver regla 7).
 
 6. **Contenido del spec secundario (`02-…`)**: NO duplica el core. Aporta alcance nuevo y delimitado, apoyado en patrones reales del repo. Ejemplos válidos:
-   - Sistema de niveles con dificultad progresiva y diseño de mapa/patrón por nivel (patrón `lib/arkanoid/levels.ts`)
+   - Sistema de niveles con dificultad progresiva y diseño de mapa/patrón por nivel (patrón `src/lib/arkanoid/levels.ts`)
    - Power-ups temáticos (tipos, efectos, duración, sprites)
-   - Skins con `lib/<id>/skins.ts` y opción `skin` (`appliesOn: "live"`, `setOption`), patrón Tetris; nivel inicial como opción `appliesOn: "restart"`
+   - Skins con `src/lib/<id>/skins.ts` y opción `skin` (`appliesOn: "live"`, `setOption`), patrón Tetris; nivel inicial como opción `appliesOn: "restart"`
    - Efectos de sonido y música (Web Audio API o `<audio>`), patrón Arkanoid
-   - Sprites propios en `public/games/<id>/` y `lib/<id>/sprites.ts`, patrón Snake/Arkanoid
+   - Sprites propios en `public/games/<id>/` y `src/lib/<id>/sprites.ts`, patrón Snake/Arkanoid
    - Animaciones (explosiones, partículas, transiciones entre niveles)
    - Boss o enemigo especial al llegar a cierto nivel
 

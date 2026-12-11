@@ -44,12 +44,12 @@ El argumento recibido es: `$ARGUMENTS`
 
 Cuando todos los pasos del plan estén implementados (mensaje final de `/spec-impl`):
 
-- Deduce el `game-id` de la spec (slug de `games.id`, clave en `GAME_REGISTRY` de `lib/game-registry.ts`).
+- Deduce el `game-id` de la spec (slug de `games.id`, clave en `GAME_REGISTRY` de `src/lib/game-registry.ts`).
 - Verifica que existe en el registro. Si no existe o es ambiguo, pregunta con AskUserQuestion. No infieras.
 
 ### Fase 6 — Pre-agentes
 
-Los agentes verifican con Playwright (y `game-performance-booster` mide con `npm run perf`) y **no arrancan** el dev server. Comprueba que responde (`curl -s -o /dev/null -w "%{http_code}" http://localhost:3000`). Si no, pide al usuario `! npm run dev` y espera.
+Los agentes verifican con Playwright (y `game-performance-booster` mide con `npm run perf`) y **no arrancan** el dev server. Comprueba que responde (`curl -s -o /dev/null -w "%{http_code}" http://localhost:4200`). Si no, pide al usuario `! npm start` y espera.
 
 ### Fase 7 — skin-designer
 
