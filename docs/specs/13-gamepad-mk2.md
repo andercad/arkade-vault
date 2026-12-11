@@ -1,6 +1,7 @@
 # SPEC 13 — Apariencia Gamepad MK-II del mando táctil
 
 > **Estado:** Implementado
+> **Histórica:** describe la app Next.js, retirada en la SPEC 29; se conserva como referencia de decisiones y ya no refleja el código.
 > **Depende de:** SPEC 12 (controles táctiles)
 > **Fecha:** 2026-11-17
 > **Objetivo:** Rediseñar el mando táctil del reproductor para que replique el aspecto del Gamepad MK-II de `references/gamepad-assets/` (carcasa neón, d-pad con hub y botones A/B), sin cambiar su comportamiento ni el contrato `touchControls`.

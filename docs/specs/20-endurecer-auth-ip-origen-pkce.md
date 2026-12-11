@@ -1,6 +1,7 @@
 # SPEC 20 — Endurecer la autenticación: IP real, origen fijo y error PKCE por código
 
 > **Estado:** Implementado
+> **Histórica:** describe la app Next.js, retirada en la SPEC 29; se conserva como referencia de decisiones y ya no refleja el código.
 >
 > **Depende de:** SPEC 16 (autenticación), SPEC 17 (medidas de seguridad), SPEC 19 (perfil: contraseña y borrar cuenta)
 > **Fecha:** 2026-11-24

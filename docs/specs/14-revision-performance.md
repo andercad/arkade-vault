@@ -1,6 +1,7 @@
 # SPEC 14 — Revisión de performance de los juegos
 
 > **Estado:** Implementado
+> **Histórica:** describe la app Next.js, retirada en la SPEC 29; se conserva como referencia de decisiones y ya no refleja el código.
 > **Depende de:** SPEC 05 (Asteroids), SPEC 07 (Tetris), SPEC 08 (Arkanoid), SPEC 09 (Snake), SPEC 10 (skins en el HUD), game-jam Frogger 01-03
 > **Fecha:** 2026-11-18
 > **Objetivo:** Que los 5 juegos mantengan ≥58 FPS en todos sus skins con CPU ×6, cacheando fondos estáticos y sprites con glow sin cambiar su aspecto.

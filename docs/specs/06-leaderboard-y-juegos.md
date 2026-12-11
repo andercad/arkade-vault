@@ -1,6 +1,7 @@
 # SPEC 06 — Tabla `games` y leaderboard real en Supabase (solo Asteroids)
 
 > **Estado:** Implementado
+> **Histórica:** describe la app Next.js, retirada en la SPEC 29; se conserva como referencia de decisiones y ya no refleja el código.
 > **Depende de:** SPEC 01 (pantallas, reproductor, modal de fin de juego), SPEC 02 (home), SPEC 04 (clientes y migraciones de Supabase), SPEC 05 (Asteroids, único juego real)
 > **Fecha:** 2026-11-13
 > **Objetivo:** Mover el catálogo a una tabla `games` de Supabase que contiene solo Asteroids (el único juego real) y guardar y leer sus puntuaciones en una tabla `scores`, mostrando el leaderboard real en el Salón de la Fama, la ficha del juego y la actividad de la home.

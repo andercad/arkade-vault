@@ -1,6 +1,7 @@
 # SPEC 19 — Cambiar contraseña y eliminar cuenta desde el perfil
 
 > **Estado:** Implementado
+> **Histórica:** describe la app Next.js, retirada en la SPEC 29; se conserva como referencia de decisiones y ya no refleja el código.
 >
 > **Depende de:** SPEC 16 (autenticación), SPEC 17 (medidas de seguridad), SPEC 18 (solo logueados puntúan)
 > **Fecha:** 2026-11-23

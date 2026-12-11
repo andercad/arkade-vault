@@ -1,6 +1,7 @@
 # SPEC 18 — Solo los jugadores con sesión guardan puntuación
 
 > **Estado:** Implementado
+> **Histórica:** describe la app Next.js, retirada en la SPEC 29; se conserva como referencia de decisiones y ya no refleja el código.
 >
 > **Depende de:** SPEC 06 (leaderboard y juegos), SPEC 16 (autenticación), SPEC 17 (medidas de seguridad)
 > **Fecha:** 2026-11-23

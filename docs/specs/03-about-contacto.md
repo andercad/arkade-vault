@@ -1,6 +1,7 @@
 # SPEC 03 — Página Acerca de y formulario de contacto con Resend
 
 > **Estado:** Implementado
+> **Histórica:** describe la app Next.js, retirada en la SPEC 29; se conserva como referencia de decisiones y ya no refleja el código.
 > **Depende de:** SPEC 01, SPEC 02
 > **Fecha:** 2026-11-12
 > **Objetivo:** Implementar `/about` idéntica a `references/templates/home-about/about.jsx` y hacer que su formulario de contacto envíe un correo real al equipo mediante Resend desde una Server Action.

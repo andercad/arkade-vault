@@ -1,6 +1,7 @@
 # SPEC 11 — Botón de leaderboard en el menú de fin y reset del menú al salir
 
 > **Estado:** Implementado
+> **Histórica:** describe la app Next.js, retirada en la SPEC 29; se conserva como referencia de decisiones y ya no refleja el código.
 > **Depende de:** SPEC 01 (reproductor), SPEC 06 (leaderboard y Salón de la fama), SPEC 10 (HUD del reproductor)
 > **Fecha:** 2026-11-17
 > **Objetivo:** Añadir al menú de fin un botón que lleve al Salón de la fama con la pestaña del juego abierta y evitar que el menú de fin reaparezca abierto al volver a entrar en un juego tras salir con VOLVER AL VAULT.

@@ -1,6 +1,7 @@
 # SPEC 07 — Tetris: segundo juego real con registro genérico de juegos
 
 > **Estado:** Implementado
+> **Histórica:** describe la app Next.js, retirada en la SPEC 29; se conserva como referencia de decisiones y ya no refleja el código.
 > **Depende de:** SPEC 01 (reproductor y modal), SPEC 04 (migraciones de Supabase), SPEC 05 (Asteroids, patrón de motor), SPEC 06 (tablas `games` y `scores`, `submitScore`)
 > **Fecha:** 2026-11-16
 > **Objetivo:** Portar `references/started-games/claude-tetris` a un motor TypeScript sin globales, añadirlo como juego real `tetris` (fila en `games`, leaderboard en `scores`) y extraer un registro genérico de juegos para que `GamePlayer` deje de ramificarse por id.

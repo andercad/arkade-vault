@@ -1,6 +1,7 @@
 # SPEC 01 — MVP visual de Arcade Vault (todas las pantallas)
 
 > **Estado:** Implementado
+> **Histórica:** describe la app Next.js, retirada en la SPEC 29; se conserva como referencia de decisiones y ya no refleja el código.
 > **Depende de:** ninguna (el CSS del tema ya está en `app/globals.css` y las fuentes en `app/layout.tsx`)
 > **Fecha:** 2026-11-10
 > **Objetivo:** Portar a Next.js (App Router, TypeScript) las 5 pantallas de `references/templates/` (biblioteca, detalle, reproductor, salón de la fama, login/registro) con datos mock y sin ningún juego real.

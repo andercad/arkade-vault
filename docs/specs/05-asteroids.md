@@ -1,6 +1,7 @@
 # SPEC 05 — Asteroids: primer juego real jugable en la plataforma
 
 > **Estado:** Implementado
+> **Histórica:** describe la app Next.js, retirada en la SPEC 29; se conserva como referencia de decisiones y ya no refleja el código.
 > **Depende de:** SPEC 01 (reproductor `/juegos/[id]/jugar`, `GamePlayer`, `saveScore`, `av_scores`)
 > **Fecha:** 2026-11-13
 > **Objetivo:** Portar el juego de `references/started-games/asteroids` a un módulo TypeScript sin globales, añadirlo al catálogo como juego nuevo `asteroids` y jugarlo en `/juegos/asteroids/jugar` dentro del reproductor existente, que controla pausa, fin de juego y guardado de puntuación.

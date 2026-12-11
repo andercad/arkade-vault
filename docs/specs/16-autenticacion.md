@@ -1,6 +1,7 @@
 # SPEC 16 — Registro, login y autenticación con Supabase Auth
 
 > **Estado:** Implementado
+> **Histórica:** describe la app Next.js, retirada en la SPEC 29; se conserva como referencia de decisiones y ya no refleja el código.
 > **Depende de:** SPEC 04 (Supabase cimientos), SPEC 06 (leaderboard y juegos)
 > **Fecha:** 2026-11-19
 > **Objetivo:** Sustituir la sesión simulada en `localStorage` por Supabase Auth real (email/usuario + contraseña, Google, GitHub, recuperación de contraseña) con perfil de jugador (avatar y username editable) y puntuaciones vinculadas al usuario.

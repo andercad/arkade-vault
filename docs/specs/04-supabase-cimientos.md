@@ -1,6 +1,7 @@
 # SPEC 04 — Cimientos de Supabase (clientes, migraciones y tipos)
 
 > **Estado:** Implementado
+> **Histórica:** describe la app Next.js, retirada en la SPEC 29; se conserva como referencia de decisiones y ya no refleja el código.
 > **Depende de:** SPEC 03 (convención de variables de entorno y `.env.template`)
 > **Fecha:** 2026-11-12
 > **Objetivo:** Dejar Supabase conectado a la app Next.js (clientes browser y servidor, variables de entorno, migraciones versionadas y tipos generados) y verificar la conexión con una tabla y una ruta de prueba temporales, sin tocar auth ni datos de negocio.

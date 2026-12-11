@@ -4,25 +4,25 @@
   - [x] Minimum password length — mínimo 8 caracteres (SPEC 17: + minúscula, mayúscula, dígito y símbolo)
   - [ ] Leaked password protection — (el warning 4) — **no disponible en plan Free** (requiere Pro); aviso aceptado
   - [x] Max signup rate — limitar signups por IP (anti-bot) (SPEC 17: 10 por 5 min por IP + `sb-forwarded-for`)
-  - [x] Headers de seguridad en Next.js (SPEC 17: `next.config.ts`)
+  - [x] Headers de seguridad (SPEC 17; desde la SPEC 26/29 los pone `src/server.ts` y `vercel.json`)
   - [x] Insert en `scores` solo con sesión (SPEC 18, migración `0013`): policy `scores insert usuario` (`to authenticated`, `user_id = (select auth.uid())`), `user_id not null`, FK `on delete cascade`; `anon` no puede insertar
   - [x] Cambio de contraseña con re-autenticación (SPEC 19): `changePassword` exige la contraseña actual (verificada en servidor con `signInWithPassword`, cuenta en el rate limit por IP), usuario de la sesión, `signOut({ scope: "others" })` tras el cambio
   - [ ] Límite de intentos con contraseña errónea — **aceptado (SPEC 19)**: Supabase Auth no devuelve 429 en `/token` (password) aunque el panel tenga 10/5 min (dev: 44 fallos en 1 min, 0 × 429). Afecta a login y cambio de contraseña; mejora futura: límite propio
-  - [x] Borrado de cuenta (SPEC 19): `auth.admin.deleteUser` solo en Server Action (`app/perfil/actions.ts`), id de `getUser()` (nunca del cliente), confirmación por username; el cascade limpia `profiles` y `scores`
+  - [x] Borrado de cuenta (SPEC 19): `auth.admin.deleteUser` solo en Server Action (`src/server/profile-api.ts`), id de `getUser()` (nunca del cliente), confirmación por username; el cascade limpia `profiles` y `scores`
 
   - [x] IP del jugador de cabecera fiable (SPEC 20): `clientIp()` usa `x-vercel-forwarded-for`, `x-real-ip` o la **última** entrada de `x-forwarded-for` (la primera es falsificable); sin ninguna no se envía `sb-forwarded-for`
-  - [x] Origen fijo del enlace de confirmación (SPEC 20): `siteOrigin()` usa `NEXT_PUBLIC_SITE_URL` (obligatoria en prod, fallback `http://localhost:3000` solo en dev), nunca `Origin`/`Host`
+  - [x] Origen fijo del enlace de confirmación (SPEC 20): `siteOrigin()` usa `SITE_URL` (obligatoria en prod; en dev `http://localhost:4200`), nunca `Origin`/`Host`
   - [x] PKCE por código de error (SPEC 20): el callback detecta `pkce_code_verifier_not_found` / `AuthPKCECodeVerifierMissingError`, no el texto del mensaje
-  - [x] Clave secreta solo para `auth.*` (SPEC 20): `npm run check:secret-client` falla si el cliente de `createAuthActionClient` usa `.from(`/`.rpc(` en `app/` o `lib/`
+  - [x] Clave secreta solo para `auth.*` (SPEC 20): `npm run check:secret-client` falla si el cliente de `createAuthActionClient` usa `.from(`/`.rpc(` en `src/server`
   - [ ] Enumeración de cuentas en `signUp` ("Ese usuario ya existe", "Ese correo ya está registrado") — **riesgo aceptado (SPEC 20)**: UX clara, sin datos sensibles; `signIn` no enumera. Mejora futura: mensajes genéricos
 
   - [x] App Angular (SPEC 26): sesión en cookies `httpOnly` + `SameSite=Lax` (`Secure` en prod) gestionadas por `@supabase/ssr` en el BFF; el navegador nunca habla con Supabase
   - [x] CSRF (SPEC 26): `POST`/`PATCH`/`DELETE` de `/api/*` exigen `Origin` = `SITE_URL` (403) y `Content-Type: application/json` (415)
   - [x] `SITE_URL` fija (SPEC 26) para `emailRedirectTo`, OAuth y `Origin` permitido; obligatoria en producción (el servidor no arranca sin ella)
-  - [x] Clave secreta en Angular (SPEC 26): `angular/src/server/supabase.ts`; `authClient` solo `auth.*`, `adminClient` solo `email_for_username` y `auth.admin.deleteUser`; `npm run check:secret-client` cubre `angular/src/server` y que `SUPABASE_SECRET_KEY`/`RESEND_API_KEY` no estén en `angular/dist/**/browser`
+  - [x] Clave secreta en Angular (SPEC 26): `src/server/supabase.ts`; `authClient` solo `auth.*`, `adminClient` solo `email_for_username` y `auth.admin.deleteUser`; `npm run check:secret-client` cubre `src/server` y que `SUPABASE_SECRET_KEY`/`RESEND_API_KEY` no estén en `dist/arcade-vault/browser`
   - [x] `player_name` de `POST /api/scores` lo pone el servidor desde `profiles` (el cliente no lo envía); `user_id` de la sesión; `score` recortado a 1.000.000
   - [x] Perfil en Angular (SPEC 26): id siempre de `getUser()`; borrado con confirmación por username; contraseña con re-autenticación y `signOut({ scope: "others" })`
-  - [ ] Límite de envíos del contacto y de intentos de login (Next y Angular), CSP y HSTS — **fuera de alcance (SPEC 26)**: spec de seguridad futura
+  - [ ] Límite de envíos del contacto y de intentos de login , CSP y HSTS — **fuera de alcance (SPEC 26)**: spec de seguridad futura
 
   Ej:
 
@@ -33,10 +33,7 @@ const securityHeaders = [
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
 ];
 
-// En la config de Next.js:
-headers: async () => [
-  { source: '/(.*)', headers: securityHeaders }
-]
+// En vercel.json (estáticos) y en src/server.ts (SSR y API)
 ```
 
 ## Por el lado de Supabase:

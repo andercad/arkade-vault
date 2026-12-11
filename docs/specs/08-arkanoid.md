@@ -1,6 +1,7 @@
 # SPEC 08 — Arkanoid: tercer juego real con sonido y 5 niveles
 
 > **Estado:** Implementado
+> **Histórica:** describe la app Next.js, retirada en la SPEC 29; se conserva como referencia de decisiones y ya no refleja el código.
 > **Depende de:** SPEC 01 (reproductor y modal), SPEC 04 (migraciones de Supabase), SPEC 05 (Asteroids, patrón de motor), SPEC 06 (tablas `games` y `scores`, `submitScore`), SPEC 07 (registro genérico de juegos)
 > **Fecha:** 2026-11-16
 > **Objetivo:** Portar `references/started-games/claude-arkanoid` a un motor TypeScript sin globales, añadirlo como juego real `arkanoid` (fila en `games`, leaderboard en `scores`) y registrarlo en el registro genérico de juegos.

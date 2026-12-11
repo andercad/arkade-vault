@@ -1,6 +1,7 @@
 # SPEC — Frogger: peligros especiales, bonos y sonido
 
 > **Estado:** Propuesto
+> **Histórica:** describe la app Next.js, retirada en la SPEC 29; se conserva como referencia de decisiones y ya no refleja el código.
 > **Depende de:** 06-games-table-leaderboard-supabase (SPEC 06), game-jam/frogger/01-frogger-core, game-jam/frogger/02-frogger-platform
 > **Fecha:** 2026-11-17
 > **Objetivo:** Añadir al motor de Frogger moscas bonus, cocodrilos en las casas, serpientes en la mediana y efectos de sonido con Web Audio API, sin cambiar el contrato con la plataforma.

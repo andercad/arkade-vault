@@ -1,6 +1,7 @@
 # SPEC 02 — Homepage y mover la Biblioteca a /juegos
 
 > **Estado:** Implementado
+> **Histórica:** describe la app Next.js, retirada en la SPEC 29; se conserva como referencia de decisiones y ya no refleja el código.
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-11-10
 > **Objetivo:** Implementar la Home (landing) de `references/templates/home-about/` en `/`, mover la Biblioteca actual a `/juegos` y completar la nav con "Inicio" y "Acerca de" (sin página About).

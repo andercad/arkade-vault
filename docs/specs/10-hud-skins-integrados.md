@@ -1,6 +1,7 @@
 # SPEC 10 — Selector de skin integrado en el HUD del reproductor
 
 > **Estado:** Implementado
+> **Histórica:** describe la app Next.js, retirada en la SPEC 29; se conserva como referencia de decisiones y ya no refleja el código.
 > **Depende de:** SPEC 01 (reproductor), SPEC 07 (registro genérico y opciones `live`/`restart`; skins de Tetris)
 > **Fecha:** 2026-11-17
 > **Objetivo:** Mover las opciones `live` (selector de skin) de la barra aparte `.player-options` a la barra `.player-hud`, junto a Jugador, Puntuación, Vidas/Nivel y los botones PAUSA/FIN/SALIR.

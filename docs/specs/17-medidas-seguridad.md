@@ -1,6 +1,7 @@
 # SPEC 17 — Medidas de seguridad básicas (BD, Auth y headers)
 
 > **Estado:** Implementado
+> **Histórica:** describe la app Next.js, retirada en la SPEC 29; se conserva como referencia de decisiones y ya no refleja el código.
 >
 > **Depende de:** SPEC 06 (leaderboard y juegos), SPEC 16 (autenticación)
 > **Fecha:** 2026-11-20
