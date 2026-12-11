@@ -16,13 +16,13 @@ Sustituye `<slug>`, `<Juego>` y los datos entre `<>` por los del juego.
 
 ## Por qué existe esta spec
 
-<Origen: references/started-games/<carpeta> (inventario: globales, listeners, DOM ids, overlays, localStorage con `archivo:línea`) o juego nuevo. Qué no puede pegarse tal cual en React.>
+<Origen: docs/references/started-games/<carpeta> (inventario: globales, listeners, DOM ids, overlays, localStorage con `archivo:línea`) o juego nuevo. Qué no puede pegarse tal cual en Angular.>
 
 ## Alcance
 
 **Dentro:**
 
-- Motor en `lib/<slug>/` (port fiel / diseño nuevo) con `create<Juego>Game`.
+- Motor en `src/lib/<slug>/` (port fiel / diseño nuevo) con `create<Juego>Game`.
 - Fila `<slug>` en `games` por migración; portada `cover-<slug>`.
 - Integración en el reproductor (registro genérico) con HUD de plataforma: <campos>.
 - `touchControls` en el registro (d-pad + 0-2 botones de acción que emiten las teclas del juego, ver SPEC 12).
@@ -37,14 +37,14 @@ Sustituye `<slug>`, `<Juego>` y los datos entre `<>` por los del juego.
 ## Modelo de datos
 
 ```ts
-// lib/<slug>/types.ts
+// src/lib/<slug>/types.ts
 export type <Juego>Status = "playing" | "paused" | "gameover"; // + propios
 export interface <Juego>Snapshot { score: number; /* campos HUD */ status: <Juego>Status }
 export function create<Juego>Game(canvas: HTMLCanvasElement, callbacks: ...): ...;
 ```
 
 ```sql
--- supabase/migrations/NNNN_seed_<slug>.sql
+-- docs/supabase/migrations/NNNN_seed_<slug>.sql
 insert into public.games (id, title, short, long, cat, cover, color, sort_order)
 -- <color> = CATEGORY_COLOR[<CAT>] (SPEC 15), no se elige
 values ('<slug>', '<TÍTULO>', '<short>', '<long>', '<CAT>', 'cover-<slug>', '<color>', <n>);
@@ -58,33 +58,33 @@ Cada paso lleva dos listas: **Acciones** y **Verificaciones** (observables: coma
 
 1. **Lectura previa.**
    - **Acciones:**
-     - Leer en `node_modules/next/dist/docs/` lo relativo a Client Components y `useEffect`/refs (AGENTS.md).
-     - Revisar `components/game-player.tsx` y el CSS de `.crt-screen`.
+     - Leer la skill `angular-developer` (señales, `afterNextRender`, `viewChild`) y `angular-quality-a11y`.
+     - Revisar `src/app/play/components/game-player/game-player.ts` y el CSS de `.crt-screen`.
    - **Verificaciones:**
      - Sin cambios de código.
      - `git status` limpio.
-2. **Contrato común** _(solo si `lib/game-registry.ts` no existe)_.
+2. **Contrato común** _(solo si `src/lib/game-registry.ts` no existe)_.
    - **Acciones:**
-     - Crear `lib/game-engine.ts` (`GameEngine`, `GameSnapshot` con `score`, `status` y `hud` de pares etiqueta/valor, `GameCallbacks`).
-     - Crear `lib/game-registry.ts` (id → `create`, ancho, alto, `aria`).
-     - Crear `components/game-canvas.tsx` genérico y dejar `GamePlayer` sin ramas por id.
+     - Crear `src/lib/game-engine.ts` (`GameEngine`, `GameSnapshot` con `score`, `status` y `hud` de pares etiqueta/valor, `GameCallbacks`).
+     - Crear `src/lib/game-registry.ts` (id → `create`, ancho, alto, `aria`).
+     - Crear `src/app/play/components/game-canvas/game-canvas.ts` genérico y dejar `GamePlayer` sin ramas por id.
      - Adaptar Asteroids sin cambiar su comportamiento.
    - **Verificaciones:**
      - Asteroids pasa los criterios de SPEC 05.
 3. **Constantes, utils y tipos.**
    - **Acciones:**
-     - Crear `lib/<slug>/constants.ts`, `utils.ts` y `types.ts`.
+     - Crear `src/lib/<slug>/constants.ts`, `utils.ts` y `types.ts`.
    - **Verificaciones:**
      - `npx tsc --noEmit` sin errores.
 4. **Entidades** _(si aplica)_.
    - **Acciones:**
-     - Crear `lib/<slug>/entities.ts`.
+     - Crear `src/lib/<slug>/entities.ts`.
    - **Verificaciones:**
      - `npx tsc --noEmit` sin errores.
      - `npm run lint` sin errores.
 5. **Motor.**
    - **Acciones:**
-     - Crear `lib/<slug>/engine.ts` con estado, update/draw e input con cleanup.
+     - Crear `src/lib/<slug>/engine.ts` con estado, update/draw e input con cleanup.
      - Implementar `pause/resume/restart/end/destroy`.
      - Emitir snapshot solo ante cambios.
    - **Verificaciones:**
@@ -92,14 +92,14 @@ Cada paso lleva dos listas: **Acciones** y **Verificaciones** (observables: coma
      - `npm run lint` sin errores.
 6. **Registro del juego.**
    - **Acciones:**
-     - Registrar el juego en `lib/game-registry.ts`.
+     - Registrar el juego en `src/lib/game-registry.ts`.
      - Definir `touchControls` (solo las direcciones y acciones que usa el juego).
    - **Verificaciones:**
      - `/juegos/<slug>/jugar` monta el canvas.
      - Con emulación táctil aparece el mando.
 7. **Migración seed.**
    - **Acciones:**
-     - Crear `supabase/migrations/NNNN_seed_<slug>.sql` con el `color` de `CATEGORY_COLOR[<CAT>]` (mapa de `checklist.md`).
+     - Crear `docs/supabase/migrations/NNNN_seed_<slug>.sql` con el `color` de `CATEGORY_COLOR[<CAT>]` (mapa de `checklist.md`).
      - Aplicarla con `apply_migration`.
      - Regenerar `database.types.ts` si hace falta.
    - **Verificaciones:**
@@ -108,8 +108,8 @@ Cada paso lleva dos listas: **Acciones** y **Verificaciones** (observables: coma
      - `get_advisors` sin avisos nuevos.
 8. **Portada y CSS.**
    - **Acciones:**
-     - Añadir `.cover-<slug>` en `app/globals.css` (`/frontend-design`).
-     - Añadir el CSS del canvas/escalado en `app/globals.css`.
+     - Añadir `.cover-<slug>` en `src/globals.css` (`/frontend-design`).
+     - Añadir el CSS del canvas/escalado en `src/globals.css`.
    - **Verificaciones:**
      - Tarjeta visible en `/juegos`.
      - Sin desbordar a 375 px.

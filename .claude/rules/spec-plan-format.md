@@ -1,6 +1,6 @@
 ---
 paths:
-  - specs/**
+  - docs/specs/**
 ---
 
 # Formato del plan de implementación en specs
@@ -12,8 +12,8 @@ Cada paso del "Plan de implementación" lleva título en negrita y **dos listas*
 ```markdown
 1. **Título corto del paso.**
    - **Acciones:**
-     - Crear `lib/x.ts` con …
-     - Registrar … en `lib/game-registry.ts`.
+     - Crear `src/lib/x.ts` con …
+     - Registrar … en `src/lib/game-registry.ts`.
    - **Verificaciones:**
      - `npx tsc --noEmit` sin errores.
      - `/juegos/x/jugar` monta el canvas.

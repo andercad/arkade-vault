@@ -20,9 +20,6 @@
 # testing
 /coverage
 
-# next.js
-/.next/
-/out/
 
 # production
 /build
@@ -39,19 +36,17 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
-!.env.template
+!.env.example
 
 # vercel
 .vercel
 
 # supabase cli (lo crea `supabase link`)
-supabase/.temp/
+docs/supabase/.temp/
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
 
-# angular (SPEC 24)
-/angular/.angular/
-/angular/dist/
-/angular/node_modules/
+# angular
+/.angular/
+/dist/
